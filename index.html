@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Gridiron Sunday</title>
 <meta name="claude:search" content="Gridiron Sunday is a 3D American football video game played in the browser. A player picks one of 32 made-up teams, mixes any team's offensive and defensive playbook, calls plays, passes, runs and tackles against the computer, or plays 17-game seasons with playoffs. Franchise mode has trades, a salary cap and a draft. Career mode follows one created player from college to retirement. Every team has a stadium, with rain, snow, fog and wind. Works with keyboard, touch and game controllers.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Gridiron"><meta name="theme-color" content="#101318"><meta name="robots" content="noindex"><meta name="version" content="Dec 26, 2026, 8:44 AM"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Gridiron"><meta name="theme-color" content="#101318"><meta name="robots" content="noindex"><meta name="version" content="Dec 26, 2026, 2:37 PM"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>@font-face {
   font-family: 'Saira';
   font-style: normal;
@@ -853,7 +853,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     for (const id of MUST) { const p = G.OFF.find(q => q.id === id); if (!off.includes(p)) off.push(p); }
     const seen = [...forms]; for (const p of off) if (!seen.includes(p.form)) seen.push(p.form); off.sort((a, b) => seen.indexOf(a.form) - seen.indexOf(b.form) || (b.sig ? 1 : 0) - (a.sig ? 1 : 0));
     const def = [...dsig]; for (const f of fronts) { const all = DEF.filter(p => p.front === f && !p.sig).map(p => [p, hash(t.id + p.id) + ((dw[p.cat] || 1) - 1) * .6]).sort((a, b) => b[1] - a[1]); def.push(...all.slice(0, Math.max(4, Math.ceil(all.length * .75))).map(a => a[0])); }
-    const prev = DEF.find(p => p.id === 'prev'); if (!def.some(p => p.call === 'prev')) def.push(prev); const fs = [...fronts]; for (const p of def) if (!fs.includes(p.front)) fs.push(p.front); def.sort((a, b) => fs.indexOf(a.front) - fs.indexOf(b.front) || (b.sig ? 1 : 0) - (a.sig ? 1 : 0));
+    const prev = DEF.find(p => p.id === 'prev'); if (!def.some(p => p.call === 'prev')) def.push(prev); for (const k of ['spy', 'rob', 'tampa', 'c4', 'c2']) if (!def.some(p => p.call === k)) { const L = DEF.filter(p => p.call === k && !p.sig); def.push(L.find(p => fronts.includes(p.front)) || L[0]); } /* every coach can answer a running quarterback or a deep passer */ const fs = [...fronts]; for (const p of def) if (!fs.includes(p.front)) fs.push(p.front); def.sort((a, b) => fs.indexOf(a.front) - fs.indexOf(b.front) || (b.sig ? 1 : 0) - (a.sig ? 1 : 0));
     G.BOOKS[t.id] = { off: { name: on, tip: od, forms: seen, plays: off.concat(G.OFF.filter(p => p.cat === 'special')), w: ow, sig }, def: { name: dn, tip: dd, forms: fs, plays: def, w: dw, sig: dsig } };
   }
   G.book = (id, side) => (G.BOOKS[id] || G.BOOKS.KCC)[side];
@@ -953,7 +953,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   const ACC = 16, BRK = 20, GRIP = 17; // yards per second squared
   class Agent {
     constructor(team, i) { this.team = team; this.i = i; this.id = team * 11 + i; this.x = 0; this.z = 0; this.vx = 0; this.vz = 0; this.face = 0; this.role = ''; this.who = null; this.reset(); }
-    reset() { this.anim = 'idle'; this.at = 0; this.stun = 0; this.down = false; this.eng = null; this.engT = 0; this.cool = 0; this.as = null; this.path = null; this.pi = 0; this.juke = 0; this.jukeCd = 0; this.early = this.dhd = this.lz = 0; this.rel = undefined; this.move = null; this.diving = this.sliding = this.rash = this.fly0 = false; this.look = null; this.lk = 0; this.react = 0; this.shed = 0; this.immune = null; this.dive = 0; this.hot = null; this.vx = this.vz = 0; this.fake = 0; this.wait = 0; this.plaster = null; this.celebrate = false; this.job = null; this.changed = false; this.go = null; this.tuck = this.sprint = false; this.mvT = -9; this.way = 0; this.rt = null; this.hit = this.wrap = null; this.grnd = false; this.hurtNow = false; this.rm = ''; this.rmT = this.rcd = this.bull = 0; this.stm = this.stA = 0; this.drag = this.bump = this.tp = null; }
+    reset() { this.anim = 'idle'; this.at = 0; this.stun = 0; this.down = false; this.eng = null; this.engT = 0; this.cool = 0; this.as = null; this.path = null; this.pi = 0; this.juke = 0; this.jukeCd = 0; this.early = this.dhd = this.lz = 0; this.rel = this.jam = this.turn = undefined; this.mk = this.sk = this.grip = null; this.move = null; this.diving = this.sliding = this.rash = this.fly0 = false; this.look = null; this.lk = 0; this.react = 0; this.shed = 0; this.immune = null; this.dive = 0; this.hot = null; this.vx = this.vz = 0; this.fake = 0; this.wait = 0; this.plaster = null; this.celebrate = false; this.job = null; this.changed = false; this.go = null; this.tuck = this.sprint = false; this.mvT = -9; this.way = 0; this.rt = null; this.hit = this.wrap = null; this.grnd = false; this.hurtNow = false; this.rm = ''; this.rmT = this.rcd = this.bull = 0; this.stm = this.stA = 0; this.drag = this.bump = this.tp = null; }
     set(anim, force) { if (this.anim !== anim || force) { this.anim = anim; this.at = 0; } }
     get sp() { return hypot(this.vx, this.vz); }
   }
@@ -1012,28 +1012,23 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     // three captains from each team at midfield, the rest wait on the sideline
     captains() { for (let t = 0; t < 2; t++) { const L = this.assign(t, ['QB', 'MLB', 'LT', 'RB', 'X', 'Z', 'S', 'TE', 'LG', 'C', 'RG']); L.forEach((a, i) => { a.slot = a.role; a.home = { x: i < 3 ? (i - 1) * 1.15 : (t ? 27 : -27), z: i < 3 ? (t ? 1.7 : -1.7) + (i === 1 ? 0 : (t ? .25 : -.25)) : (t ? 1 : -1) * (i - 2) * 1.6 }; a.x = a.home.x; a.z = a.home.z; a.vx = a.vz = 0; a.face = t ? PI : 0; a.set('idle', 1); }); } Object.assign(this.ball, { state: 'dead', holder: null, x: 0, y: 1.2, z: 0, vx: 0, vy: 0, vz: 0 }); this.los = 0; }
     beginKickoff(kt, free) { this.phase = 'kick'; this.coach = !!this.solo; this.kickTeam = kt; this.off = kt; this.freeKick = !!free; this.running = false; this.los = this.dir(kt) * ((free ? 20 : 35) + (this.kadd || 0) - 50); this.kadd = 0; this.pat = false; this.fouls = []; this.fr = null; this.kind = 'kickoff'; this.kc = { k: null, cov: 'bal', r: null }; const c = 1 - kt, late = this.q >= 4 && this.clock < this.o.qlen * .3, behind = this.score[c] - this.score[kt];
-      if (!this.isHuman(kt)) { this.kc.k = late && behind > 0 && behind <= 16 && !free ? 'onside' : random() < .1 ? 'sky' : 'deep'; this.kc.cov = 'bal'; } if (!this.isHuman(c)) this.kc.r = late && this.score[kt] < this.score[c] && this.score[c] - this.score[kt] <= 16 || this.sneaky && this.sneaky[kt] && random() < min(.8, this.sneaky[kt] * .4) ? 'hands' : ['krm', 'krl', 'krr'][Math.floor(random() * 3)];
+      if (!this.isHuman(kt)) { this.kc.k = this.kickoffPlan(kt); this.kc.cov = 'bal'; } if (!this.isHuman(c)) this.kc.r = late && this.score[kt] < this.score[c] && this.score[c] - this.score[kt] <= 16 || this.sneaky && this.sneaky[kt] && random() < min(.8, this.sneaky[kt] * .4) ? 'hands' : ['krm', 'krl', 'krr'][Math.floor(random() * 3)];
       if (this.o.human >= 0 && !this.solo) { const kc = this.kc; this.kc = { k: kc.k || 'deep', cov: 'bal', r: kc.r || 'krm' }; this.setupKick('kickoff', true); this.kc = kc; this.phase = 'kickcall'; this.phaseT = 0; this.emit('kickcall', { kicking: this.isHuman(kt) }); } else this.setupKick('kickoff'); }
     kickCall(k, cov) { if (this.phase !== 'kickcall') return; if (this.isHuman(this.off)) { this.kc.k = k; this.kc.cov = cov || 'bal'; } else this.kc.r = k; this.setupKick('kickoff'); }
     needCall() { return this.phase === 'playcall'; }
     startDrive(t, z) { this.playClock = 30; this.off = t; this.drives[t]++; this.los = z; this.down = 1; this.setFirst(); this.driveStart = { z, plays: 0 }; this.toCall(); }
     setFirst() { const d = this.dir(this.off); this.fd = this.los + 10 * d; if (this.fd * d > 50) this.fd = 50 * d; }
     // the second back gets about one play in five, so the starter lasts the game
-    toCall() { this.phase = 'playcall'; this.fouls = []; this.fr = null; this.untimed = this.clock <= 0; this.spell = [0, 1].map(() => random() < .2); this.lastIn = !!this.solo && this.agents.some(a => a.who === this.solo) && !this.kicked; this.coach = false; if (this.solo && this.isHuman(this.off)) { const f = this.fit[this.off][this.solo.role]; this.coach = !!(f && f.out > 0) || this.down === 4 && this.kicking(this.cpuOff()); } this.calls = [null, null]; this.phaseT = 0; if (this.goNow) { this.goNow = false; if (this.canRush()) return this.rush2(); } for (let t = 0; t < 2; t++) if (!this.isHuman(t)) this.calls[t] = t === this.off ? this.cpuOff() : this.cpuDef(); this.emit('playcall'); }
+    toCall() { this.phase = 'playcall'; this.fouls = []; this.fr = null; this.untimed = this.clock <= 0; this.spell = [0, 1].map(() => random() < .2); this.lastIn = !!this.solo && this.agents.some(a => a.who === this.solo) && !this.kicked; this.coach = false; if (this.solo && this.isHuman(this.off)) { const f = this.fit[this.off][this.solo.role]; this.coach = !!(f && f.out > 0) || this.down === 4 && this.kicking(this.cpuOff()); } this.calls = [null, null]; this.phaseT = 0; if (this.goNow) { this.goNow = false; if (this.canRush()) return this.rush2(); } if (this.quickCount()) { this.rushed = true; this.emit('cpurush', { first: this.rushN !== this.drives[this.off] }); this.rushN = this.drives[this.off]; } for (let t = 0; t < 2; t++) if (!this.isHuman(t)) this.calls[t] = t === this.off ? this.cpuOff() : this.cpuDef(); this.emit('playcall'); }
     cpuKick() { const c = this.calls[this.off]; return c && !this.isHuman(this.off) && this.kicking(c) ? c.play.fake || c.play.type : null; }
     // a timeout stops the clock and, once a team has lined up, sends everyone back to choose again
     canTimeout(t) { return this.to[t] > 0 && !this.pat && (this.phase === 'presnap' ? this.kind !== 'kickoff' : (this.phase === 'playcall' || this.phase === 'dead') && this.running); }
     timeout(t) { if (!this.canTimeout(t)) return false; this.to[t]--; this.running = false; this.rest(.25, .25, 0); this.goNow = this.rushed = false; if (this.result) this.result.again = false; this.playClock = 30; this.emit('timeout', { team: t }); if (this.phase === 'presnap' || this.phase === 'playcall' && this.calls[t] && this.isHuman(t)) { this.again = false; this.toCall(); } return true; }
     // the clocks between plays. Time you spend choosing comes off the time the huddle would have taken
     between(dt) {
-      if (this.pat || this.untimed && this.phase === 'playcall') return; const pc = this.phase === 'playcall'; if (this.running) { this.clock = max(0, this.clock - dt); this.spent += dt; if (this.warn2()) { this.playClock = max(this.playClock, 30); return; } this.cpuTime(); if (this.clock <= 0 && pc) return this.endQuarter(); }
+      if (this.pat || this.untimed && this.phase === 'playcall') return; const pc = this.phase === 'playcall'; if (this.running) { const wait = pc && this.spent > 4 && this.hurried() && this.isHuman(1 - this.off); if (!wait) this.clock = max(0, this.clock - dt); this.spent += dt; if (this.warn2()) { this.playClock = max(this.playClock, 30); return; } this.cpuTime(); if (this.clock <= 0 && pc) return this.endQuarter(); }
       const h = this.o.human; if (h == null || h < 0) return; this.playClock -= dt; if (!pc) return; const mine = this.isHuman(this.off) && !this.calls[this.off], theirs = !this.isHuman(this.off) && this.isHuman(1 - this.off) && !this.calls[1 - this.off];
-      if (mine && this.playClock <= 0) return this.delay(); if (theirs && (this.playClock <= 6 || this.hurried() && this.phaseT > 9)) { const c = this.calls[this.off], d = c && this.kicking(c) ? { play: (c.play.fake || c.play.type) === 'punt' ? G.PUNTD[0] : G.FGD[0] } : this.cpuDef(c && G.FORMS[c.play.form] ? c.play.form : null); this.call(1 - this.off, d.play); this.emit('coachcall', { play: d.play, fast: this.playClock > 6 }); }
-    }
-    hurried() { const last2 = (this.q === 2 || this.q === 4) && this.clock < 45 || this.q > 4 && this.o.ties && this.clock < 80; return !this.isHuman(this.off) && last2 && this.score[this.off] <= this.score[1 - this.off]; }
-    // the computer saves the clock with its timeouts late in a half
-    cpuTime() {
-      if (!this.running || this.phaseT < .9 && this.phase === 'dead' || this.clock <= 1) return; const o = this.off; for (const t of [o, 1 - o]) if (!this.isHuman(t) && this.to[t] > 0) { const df = this.score[t] - this.score[1 - t], q4 = this.q === 4; if (t === o ? q4 && df < 0 && df > -17 && this.clock < 50 || this.q === 2 && this.clock < 28 && this.ytg(this.ball.z) < 62 : q4 && df < 0 && df > -17 && this.clock < 130 && this.clock > 8) { this.timeout(t); return; } }
+      if (mine && this.playClock <= 0) return this.delay(); if (theirs && (this.playClock <= 6 || this.hurried() && this.phaseT > 8)) { const c = this.calls[this.off], d = c && this.kicking(c) ? { play: (c.play.fake || c.play.type) === 'punt' ? G.PUNTD[0] : G.FGD[0] } : this.cpuDef(c && G.FORMS[c.play.form] ? c.play.form : null); this.call(1 - this.off, d.play); this.emit('coachcall', { play: d.play, fast: this.playClock > 6 }); }
     }
     delay() { this.lazy = (this.lazy || 0) + 1; if (this.o.flags !== 'off' && this.foul) return this.deadFoul('delay', this.A('QB')); this.emit('delay'); this.los -= 5 * this.dir(this.off); if (this.ytg(this.los) > 99) this.los = this.dir(this.off) * -49; this.result = { text: 'Delay of game, 5 yards' }; this.playClock = 30; this.toCall(); }
     // no huddle: the same play again, straight from where everyone is standing
@@ -1052,41 +1047,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       const ks = Object.keys(by); let n = 0; const W = ks.map(k => { const v = w[k] * (book.w[k] || 1) * (k === 'deep' || k === 'pa' ? .25 + this.fx.see * .75 : 1); n += v; return v; }); let r = random() * n, i = 0; while (i < ks.length - 1 && (r -= W[i]) > 0) i++; const L = by[ks[i]]; if (!L) return null;
       const last = this.recent && this.recent[this.off] || []; for (let k = 0; ; k++) { const p = L[Math.floor(random() * L.length)]; if (k > 5 || !last.includes(p.id)) return { play: p, flip: random() < .5 }; }
     }
-    cpuOff() {
-      const y = this.ytg(this.los), dn = this.down, tg = (this.fd - this.los) * this.dir(this.off), t = this.off, diff = this.score[t] - this.score[1 - t], last = this.q >= 4 && this.clock < this.o.qlen * .5, R = this.info[t].r, bk = this.bookOf(t, 'off');
-      const get = id => ({ play: G.byId(G.OFF, id), flip: random() < .5 }), tight = y <= 6, call = (w, ok) => this.pickCall(bk, w, p => (p.form !== 'goal' || tight || tg <= 1.5) && (p.style !== 'sneak' || tg <= 1.2) && (!ok || ok(p))) || get('slants');
-      const push = p => ['inside', 'power', 'sneak'].includes(p.style) && Math.abs(p.hole) < 5;
-      if (this.pat) return this.patTwo ? call({ quick: 2, goal: 3, run: 1.4, qb: .4 }, p => p.type === 'pass' || push(p) || p.style === 'qbrun') : get('fg');
-      if (last && diff > 0 && this.clock < 40 && dn < 4 && this.to[1 - t] === 0) return get('kneel');
-      if (dn === 4) {
-        const must = this.q > 4 && diff < 0, desperate = must || last && diff < 0 && (this.clock < 75 || diff < -8), fgOK = y + 17 <= this.fgRange(this.off, .88) - (desperate ? -2 : .5);
-        if (desperate && !(diff >= -3 && fgOK)) return !must && y > 50 && this.clock > 60 && tg > 12 ? get('punt') : tg > 18 && this.clock < 8 ? get('hail') : tg < 3 ? call({ quick: 2, run: 1 }, p => p.type === 'pass' || push(p)) : call({ medium: 1 });
-        if (fgOK && !(tg <= 1.2 && y < 6 && random() < .4)) return this.maybeFake('fg', y, tg, diff) || get('fg');
-        if (tg <= 1.5 && y < 60 && random() < .45) return call({ run: 1, qb: .3 }, p => push(p) || p.style === 'qbrun');
-        return y < 38 ? call({ medium: 1 }) : this.maybeFake('punt', y, tg, diff) || get('punt');
-      }
-      if (this.q === 2 || this.q >= 4) if (this.clock < 6 && y + 17 <= this.fgRange(t, .92) && diff <= 0 && diff >= -3) return get('fg');
-      if (last && diff < 0 && this.clock < 6 && y > 45) return get('hail');
-      const hurry = (this.q === 2 && this.clock < 45) || (last && diff < 0) || this.q > 4 && this.o.ties && diff === 0 && this.clock < this.o.qlen * .45;
-      let pr = dn === 1 ? .5 : dn === 2 ? (tg > 7 ? .64 : tg > 3 ? .52 : .36) : (tg > 4 ? .9 : tg > 2 ? .7 : .4);
-      pr += (R.po - R.ro) * .008 - ((bk.w.run || 1) - 1) * .25; if (hurry) pr += .3; else pr -= (1 - this.fx.see) * .14 + this.fx.hands; if (last && diff > 0) pr -= .3;
-      if (y <= 4 && random() > pr * .8) return call({ run: 1, qb: .15 }, p => push(p) || p.style === 'qbrun');
-      if (random() > pr) return tg <= 1.2 ? call({ run: 1, qb: .1 }, p => push(p) || p.style === 'qbrun') : call({ run: 1, qb: .11, rpo: .07, trick: .03 }, p => p.style !== 'draw' || dn > 1 && tg > 5);
-      if (y <= 9) return call({ quick: 2, goal: 2, medium: .6 });
-      if (tg > 13 || (hurry && y > 60)) return call({ medium: 4, deep: 2.4, screen: .8 });
-      if (tg <= 4) return call({ quick: 4, medium: 1.6, pa: dn < 3 ? .7 : 0 });
-      return call({ quick: 3, medium: 4, deep: dn < 3 ? 2 : 2.1, screen: .8, pa: dn < 3 ? 2.7 : 0 });
-    }
-    // form: the group the offence sent out, when the defence has seen it
-    cpuDef(form) {
-      const y = this.ytg(this.los), tg = (this.fd - this.los) * this.dir(this.off), dn = this.down, bk = this.bookOf(1 - this.off, 'def'), f = G.FORMS[form]; this.read = 0; const late = (this.q === 2 || this.q === 4) && this.clock < 12 && y > 35, W = bk.w;
-      if (late && !this.pat) return { play: bk.plays.find(p => p.call === 'prev'), auto: 1 };
-      const short = this.pat || y <= 4 || tg <= 1.5 && dn >= 3, long = dn === 3 && tg > 7 || dn === 2 && tg > 12, need = f ? form === 'goal' ? 4 : f.fb ? 2.4 : f.big ? 2 : f.grp === 'Shotgun' && Math.abs(f.p.RB[1]) < 3 ? .3 : 1.2 : short ? 3.5 : long ? .5 : 1.5, want = need + (short ? 1 : long ? -.6 : 0);
-      const cat = short ? { run: 3, man: 1.2, blitz: 1, zone: .3 } : long ? { zone: 2.6, man: 1.2, blitz: 1.6 } : tg < 5 || dn === 1 ? { zone: 4, man: 1.2, blitz: 1.1, run: .9 } : { zone: 3.4, man: 1.3, blitz: 1.4, run: .25 };
-      const L = bk.plays.filter(p => cat[p.cat] && p.call !== 'prev' && (p.call !== 'd8' || long)), cnt = {}, smart = this.studyD ? this.studyD(form, cat) : null, fit = p => Math.exp(-Math.abs(G.FRONTS[p.front].heavy - want) * 1.5); for (const p of L) cnt[p.cat] = (cnt[p.cat] || 0) + fit(p);
-      let n = 0; const w = L.map(p => { const v = cat[p.cat] * (W[p.cat] || 1) * fit(p) / cnt[p.cat] * (p.cov === 0 && !short ? .4 : 1) * (smart ? smart(p) : 1); n += v; return v; }); let r = random() * n, i = 0; while (i < L.length - 1 && (r -= w[i]) > 0) i++; return { play: L[i], auto: 1 };
-    }
-    suggest(t) { const h = this.isHuman(t); return t === this.off ? this.cpuOff.call(this) : this.cpuDef(); }
+    suggest(t) { const h = this.isHuman(t); return t === this.off ? this.cpuOff() : this.cpuDef(); }
 
     // ---------- formations ----------
     assign(t, roles) { const ag = this.team(t), L = G.lineup(this.info[t], this.dep[t], roles, k => this.ready2(t, k)); ag.forEach((a, i) => { const dn = this.rushed && (a.down || a.anim === 'getup'); a.reset(); a.arm = 0; if (dn) a.set('getup', 1); a.role = roles[i]; a.who = L[i]; a.fit = this.fit[t][a.who.role]; a.max0 = (6.4 + (a.who.r.spd - 60) * .1) * this.fx.spd; a.ovr = a.who.ovr; a.mass = MASS[a.who.role] || MASS[{ OL: 'LG', DE: 'DE1', DT: 'DT1', LB: 'LB4', TE: 'TE' }[a.who.pos]] || 1; this.tire(a); }); return ag; }
@@ -1109,14 +1070,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       const co = this.calls[this.off]; let cd = this.calls[1 - this.off]; if (cd && cd.auto && !co.play.fake && G.FORMS[co.play.form] && ['pass', 'run'].includes(co.play.type)) cd = this.calls[1 - this.off] = this.cpuDef(co.play.form); if (!this.recent) this.recent = [[], []]; { const q = this.recent[this.off]; if (q[0] !== co.play.id) q.unshift(co.play.id); q.length = min(q.length, 6); } this.play = co.play; this.flip = !co.flip; // screen right is -x when attacking +z, so mirror to match the diagrams
       this.dplay = cd ? cd.play : G.DEF[0];
       this.lastCall = { t: this.off, d: this.drives[this.off], play: co.play, flip: co.flip }; const rushed = this.rushed; if (!this.again) this.rest(rushed ? .02 : .08, rushed ? .06 : .18); this.again = false;
-      if (this.running && !this.pat) { const last2 = (this.q === 2 || this.q === 4) && this.clock < 45 || this.q > 4 && this.o.ties && this.clock < 80; if (!this.hurried()) { const off = max(0, (rushed ? 3 : last2 ? 4 : this.o.runoff) - this.spent); this.clock = max(this.clock > 1 ? 1 : 0, this.clock - off); this.playClock -= off; } } this.spent = 0; if (this.o.human >= 0) this.lazy = 0;
+      if (this.running && !this.pat) { { const off = max(0, this.pace(rushed) - this.spent); this.clock = max(this.clock > 1 ? 1 : 0, this.clock - off); this.playClock -= off; } } this.spent = 0; if (this.o.human >= 0) this.lazy = 0;
       this.holder = null; if (this.play.fake) return this.setupFake(co); if (this.play.type === 'punt') return this.setupKick('punt'); if (this.play.type === 'fg') return this.setupKick('fg');
       const d = this.dir(this.off), m = this.flip ? -1 : 1, f = G.FORMS[this.play.form], off = this.assign(this.off, OROLES.map(r => r === 'S' ? f.fb ? 'FB' : f.big ? 'TE2' : r : r)), jet = this.play.style === 'jet' ? this.play.car : null;
       off.forEach((a, i) => { a.slot = OROLES[i]; let p = f.p[a.slot]; if (a.slot === jet) p = [sign(p[0]) * (this.play.trick ? 8.5 : 6.6), -2.6]; // jet man has already come across in motion
         this.place(a, p[0] * m * d, this.los + p[1] * d, true); }); this.setRoutes(); this.hold = false; this.hq = this.A(this.play.form === 'wild' ? 'RB' : 'QB');
       this.lineupD(d); if (this.cheat) this.cheat(); this.rushed = false;
       this.ball = Object.assign(this.ball, { state: 'ground', holder: null, x: 0, y: .16, z: this.los, vx: 0, vy: 0, vz: 0 });
-      this.phase = 'presnap'; this.phaseN = (this.phaseN || 0) + 1; this.wasRushed = rushed; this.phaseT = 0; this.playClock = clamp(this.playClock, 6, 25); this.want = -9; this.snapAt = (this.solo ? 2.9 : this.isHuman(1 - this.off) ? 3.4 : 1.6) + random() * 1.3; this.kind = this.play.type; this.takeCtrl();
+      this.phase = 'presnap'; this.phaseN = (this.phaseN || 0) + 1; this.wasRushed = rushed; this.phaseT = 0; this.playClock = clamp(this.playClock, 6, 25); this.want = -9; this.checked = this.isHuman(this.off); this.snapAt = (this.solo ? 2.9 : this.isHuman(1 - this.off) ? rushed ? 2 : 3.4 : 1.6) + random() * (rushed ? .6 : 1.3); if (!this.isHuman(this.off) && this.clockMode() === 'bleed') this.snapAt += .8; this.kind = this.play.type; this.takeCtrl();
       this.emit('lineup');
     }
     takeCtrl() { const h = this.o.human; if (h == null || h < 0) { this.ctrl = null; return; } this.ctrl = h === this.off ? this.hq || this.A('QB') : this.favorite(); this.steered = false; this.held = this.swT = null; }
@@ -1143,7 +1104,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       let deep = { 1: [['FS', 0, 17]], 2: [['FS', -12.5, 18], ['SS', 12.5, 18]], 3: [['CB1', -18, 17], ['FS', 0, 18], ['CB2', 18, 17]], 4: [['CB1', -20, 16], ['FS', -7, 15], ['SS', 7, 15], ['CB2', 20, 16]], 5: [['FS', -12, 17], ['SS', 12, 17]], 6: [['CB1', -19, 24], ['FS', -7, 27], ['SS', 7, 27], ['CB2', 19, 24]], 7: ss > 0 ? [['CB2', 20, 16], ['SS', 7, 15], ['FS', -12.5, 18]] : [['CB1', -20, 16], ['FS', -7, 15], ['SS', 12.5, 18]] }[cov] || [];
       if (dp.cloud) deep = ss > 0 ? [['CB1', -18, 17], ['FS', 0, 18], ['SS', 18, 17]] : [['SS', -18, 17], ['FS', 0, 18], ['CB2', 18, 17]];
       const taken = new Set(deep.map(q => q[0])); for (const [s, x, dep] of deep) { let k = s; if (!open(k)) { k = ['SS', 'FS', 'SLB', 'WLB'].find(q => open(q) && !taken.has(q)); taken.add(k); } if (k) zone(k, x, dep, 1); }
-      if (dp.tampa && open('MLB')) zone('MLB', 0, 15); if (dp.spy) A(dp.spy).as = { t: 'spy' }; if (dp.rob && open('SS')) zone('SS', 0, 10);
+      if (dp.tampa && open('MLB')) zone('MLB', 0, 15); if (dp.spy) { const L = ['MLB', 'WLB', 'SLB'].filter(open); A(L.length ? L.reduce((p, q) => A(q).max0 > A(p).max0 + .15 ? q : p) : dp.spy).as = { t: 'spy' }; } if (dp.rob && open('SS')) zone('SS', 0, 10);
       if (cov === 0 || cov === 1 || cov === 5) {
         const left = [...rec], RB = this.O[1]; if (!left.includes(RB)) left.push(RB); const take = (s, r) => { if (r && open(s)) { A(s).as = { t: 'man', r }; left.splice(left.indexOf(r), 1); } };
         take('CB1', lw); take('CB2', rw); const near = s => left.filter(r => r !== RB || left.length === 1 || abs(RB.home.x) > 6).sort((a, b) => abs(a.home.x - A(s).home.x) - abs(b.home.x - A(s).home.x))[0];
@@ -1187,7 +1148,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         for (const a of f) if (a !== this.ret) a.as = { t: 'kblock' };
       } else if (kind === 'punt') {
         this.place(o[0], 0, L - 13.5 * d); [[1, 2, -6], [2, -20, -.5], [3, 20, -.5], [4, -4.8, -1], [5, 4.8, -1]].forEach(([i, x, z]) => this.place(o[i], x, L + z * d)); for (let i = 6; i < 11; i++) this.place(o[i], (i - 8) * 1.6, L - (i === 8 ? .55 : .85) * d);
-        for (let i = 1; i < 11; i++) o[i].as = { t: 'cover', lane: o[i].home.x * 1.2, rel: i === 2 || i === 3 ? 0 : 1.5 };
+        for (let i = 1; i < 11; i++) o[i].as = { t: 'cover', lane: o[i].home.x * 1.2, rel: i === 2 || i === 3 ? 0 : 1.5, safe: i === 1 };
         for (let i = 1; i < 7; i++) { this.place(f[i], (i - 3.5) * 1.9, L + 1 * d); f[i].as = { t: 'rush', lane: f[i].home.x }; } this.place(f[0], 0, L + 5 * d); f[0].as = { t: 'kblock' }; this.place(f[7], -20, L + 2 * d); this.place(f[8], 20, L + 2 * d); f[7].as = f[8].as = { t: 'kblock' }; this.place(f[10], 0, L + 9 * d); f[10].as = { t: 'kblock' };
         this.ret = f[9]; const rz = L + 43 * d; this.place(f[9], 0, abs(rz) > 42 && rz * d > 0 ? 42 * d : rz); if (this.high) this.place(f[9], 0, f[9].home.z - 6 * d); if (this.st.st === 'block') { this.place(f[0], -1.2, L + 1.6 * d); this.place(f[10], 1.2, L + 1.6 * d); this.place(f[7], -7, L + 1 * d); this.place(f[8], 7, L + 1 * d); for (const i of [0, 7, 8, 10]) f[i].as = { t: 'rush', lane: f[i].home.x }; } else if (this.st.st === 'safe') { for (const i of [1, 6]) { this.place(f[i], f[i].home.x * 1.3, L + 4.5 * d); f[i].as = { t: 'kblock' }; } this.place(f[10], 5, f[9].home.z - 7 * d); this.place(f[9], -3, f[9].home.z); }
       } else {
@@ -1221,12 +1182,17 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       for (const a of this.agents) {
         const u = a === this.ctrl && a.team !== off && !['fg', 'punt', 'kickoff'].includes(this.looksLike);
         if (u && this.phaseT > .4 && hypot(I.mx || 0, I.mz || 0) > .2) { const lim = (this.los - a.z) * this.dir(off); a.home.x = clamp(a.x + I.mx * 1.2, -W + 1, W - 1); const nz = a.z + I.mz * 1.2; const up = (nz - this.los) * this.dir(off), wall = this.flagsOn && this.flagsOn() && !this.pat ? -5 : .8; a.home.z = up > wall ? nz : this.los + wall * this.dir(off); }
-        const ds = hypot(a.home.x - a.x, a.home.z - a.z); if (ds > .15) { if (a.team === off) ready = ready && ds < .4; if (a.anim === 'getup' && a.at < G.GETUP) { a.vx = a.vz = 0; continue; } this.steer(a, a.home.x, a.home.z, u ? .8 : ds > 9 ? .9 : .62, dt, 1); a.set('run'); } else { a.vx = a.vz = 0; a.x = a.home.x; a.z = a.home.z; const d = this.dir(off); a.face += angd(a.face, a === this.holder ? atan2(d, d * .25) : a.team === off ? (d > 0 ? 0 : PI) : (d > 0 ? PI : 0)) * min(1, dt * 10); a.set(this.stance(a)); }
+        const ds = hypot(a.home.x - a.x, a.home.z - a.z); if (ds > .15) { if (a.team === off) ready = ready && ds < .4; if (a.anim === 'getup' && a.at < G.GETUP) { a.vx = a.vz = 0; continue; } const w = this.around(a, ds); this.steer(a, w.x, w.z, u ? .8 : ds > 9 || this.wasRushed && !this.isHuman(off) ? .9 : .62, dt, w === a.home); a.set('run'); } else { a.vx = a.vz = 0; a.x = a.home.x; a.z = a.home.z; const d = this.dir(off); a.face += angd(a.face, a === this.holder ? atan2(d, d * .25) : a.team === off ? (d > 0 ? 0 : PI) : (d > 0 ? PI : 0)) * min(1, dt * 10); a.set(this.stance(a)); }
       }
       this.ready = ready && this.phaseT > .7;
       if (this.kind === 'kickoff' || this.kind === 'fg' || this.kind === 'punt') return this.kickPre(dt, I);
       if (this.isHuman(off)) { if (!this.hold) this.playClock -= dt; if (this.ready && I.snap) this.snap(); else if (this.playClock <= 0) this.delay(); }
-      else if (this.ready && this.phaseT > this.snapAt && !this.hold) this.snap();
+      else { if (this.ready && !this.checked && this.phaseT > this.snapAt - .9) this.lineCheck(); if (this.ready && this.phaseT > this.snapAt && !this.hold) this.snap(); }
+    }
+    // on the way to his spot a man runs around whoever is already set, not into him
+    around(a, ds) {
+      if (ds < .5) return a.home; const ux = (a.home.x - a.x) / ds, uz = (a.home.z - a.z) / ds; let b = null, m = 1.9; for (const o of this.agents) { if (o === a) continue; const x = o.x - a.x, z = o.z - a.z, f = x * ux + z * uz, l = abs(x * uz - z * ux); if (f > .05 && f < min(m, ds) && l < .85) { m = f; b = o; } }
+      if (!b) { a.way1 = 0; return a.home; } const l = (b.x - a.x) * uz - (b.z - a.z) * ux; if (!a.way1) a.way1 = l > 0 ? -1 : 1; const k = m < .95 ? 1.5 : .8, s = a.way1; return { x: a.x + (ux + uz * s * k) * 2, z: a.z + (uz - ux * s * k) * 2 };
     }
     stance(a) { const s = a.slot, k = this.play.fake || this.kind; if (a === this.holder) return 'kneel'; if (k === 'fg' && (s === 'K' || s === 'RB' && this.play.fake)) return 'idle'; if (k === 'punt' && (s === 'P' || a === this.ret)) return s === 'P' ? 'gun' : 'idle'; if (this.kind === 'kickoff') return 'idle'; if (OLINE.includes(s) || s === 'TE' && abs(a.home.x) < 6) return a.team === this.off ? 'stance3' : 'ready'; if (s && isDL(s) && a.team !== this.off) return a.up ? 'ready' : 'stance3'; if (s === 'QB') return abs(a.home.z - this.los) < 2.5 ? 'under' : 'gun'; if (a.team !== this.off || s === 'RB' || s === 'S') return 'ready'; return 'wr'; }
     snap() {
@@ -1234,7 +1200,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       if (this.studied) this.studied(); const rd = this.read || 0;
       const B = this.ball, qb = this.hq && this.kind !== 'fg' ? this.hq : this.A('QB'), rs = this.play.car || 'RB'; this.kept = this.keep = false; this.carr = null; this.phase = 'live'; this.phaseT = 0; this.pt = 0; if (!this.pat) this.running = true; this.emit('snap');
       B.state = 'snap'; B.t0 = 0; B.dur = abs(qb.home.z - this.los) < 2.5 ? .12 : .34; B.to = qb; B.fx = 0; B.fz = this.los;
-      this.fr = null; this.slid = this.ez = null; this.dozy = 1; this.stretch = 0; this.thrown = false; this.wind = null; this.wound = false; this.handed = false; this.carrier = null; this.scr = false; this.recog = this.play.type === 'run' ? .42 + random() * .25 : 99; this.pf = { q: 1.1 + random() * .5 }; this.dirt = 0; this.passer = null; this.caught = null; this.intd = null; this.fumbled = false; this.sackable = true;
+      this.fr = null; this.slid = this.ez = null; this.dozy = 1; this.stretch = 0; this.thrown = false; this.wind = null; this.wound = false; this.handed = false; this.carrier = null; this.scr = false; this.recog = this.play.type === 'run' ? .42 + random() * .25 : 99; this.pf = { q: 1.1 + random() * .5 }; this.dirt = 0; this.passer = null; this.caught = null; this.intd = null; this.fumbled = false; this.skd = this.hitZ = null; this.hurry = 0;
       if (this.play.pa) this.recog = .3; this.stats[this.off].plays++; if (this.driveStart) this.driveStart.plays++;
       for (const a of this.O) { a.pi = 0; a.react = 0; a.blk = OLINE.includes(a.slot) || this.play.type !== 'pass' && a.slot !== 'QB' && a.slot !== rs || a.rt === 'block' || a.rt === 'stalk'; a.set(a.blk ? 'passset' : 'run'); }
       for (const a of this.D) { a.react = (.12 + random() * .14) * (1 - rd * .7); a.bite = this.play.pa && a.as && a.as.t !== 'rush' && random() < (a.as.deep ? .16 : .5) * (1 - rd) ? .4 + random() * .35 : 0; }
@@ -1269,12 +1235,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       if (I.rush && this.rushing()) this.rushMove(this.ctrl, I.rush, I); I.rush = 0; if (I.switch && this.ctrl && this.ctrl.eng && this.ctrl.team !== this.off && !this.solo) { I.switch = 0; this.switchD(); }
       for (const a of this.agents) {
         if (a.rcd > 0) a.rcd -= dt; if (a.bull > 0) a.bull -= dt;
+        if (a.sk) { this.sacking(a, dt, I); continue; } if (a.grip) { if (a.grip.sk && a.grip.sk.o === a) continue; a.grip = null; }
         if (a.down || a.stun > 0) { a.stun -= dt; a.vx *= .9; a.vz *= .9; a.x += a.vx * dt; a.z += a.vz * dt; if (a.stun <= 0) { a.down = a.grnd = false; if (['fall', 'dive', 'tackle', 'leap', 'slide'].includes(a.anim)) a.set('getup'); } continue; }
         if (a.diving) { this.leaping(a, dt); if (this.phase !== 'live') return; continue; } if (a.sliding) { this.sliding(a, dt); if (this.phase !== 'live') return; continue; }
         a.lookAt = null; if (a.anim === 'getup') { if (a.at > G.GETUP * .88) a.set('run'); else { a.vx *= .8; a.vz *= .8; continue; } }
         if ((this.kind === 'kickoff' || this.kind === 'punt' || this.kind === 'fg') && !this.blocked && (a === O[0] && this.pt < this.ks.at + .55 || a === this.holder && this.kind === 'fg')) { if (a !== this.holder || this.kicked) a.eng = null; if (a === this.holder) a.set('kneel'); continue; } // busy with the kick
         if (this.wind && this.wind.q === a) { a.lookAt = this.wind.r; this.vel(a, a.vx * .55, a.vz * .55, dt); continue; }
         if (a.eng) { this.engaged(a, dt); continue; }
+        if (this.skd && a !== this.ctrl && a.team !== this.off && car && dist(a, car) < 3) { this.vel(a, 0, 0, dt, 40); a.lookAt = car; continue; }
         if (car && car.sliding && a.team !== car.team && !(a === this.ctrl && I.tackle)) { this.pullUp(a, dt); continue; }
         if (a === car && this.ez && !this.ez.out && this.kicked && this.inEZ(a, dt, I)) { if (this.phase !== 'live') return; continue; }
         if (a === this.ctrl && this.userMove(a, dt, I)) continue;
@@ -1287,7 +1255,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       if (this.watch) { this.watch(dt); if (this.phase !== 'live') return; } this.collide(dt); this.blocks(dt); if (this.phase !== 'live') return; this.balance(dt); if (this.phase !== 'live') return;
       if (B.state === 'air' || B.state === 'loose') this.flyBall(dt); if (this.phase !== 'live') return;
       const c = B.state === 'held' ? B.holder : null; if (c) { this.tackles(c, dt); if (this.phase !== 'live') return; this.bounds(c); }
-      if (this.phase === 'live' && this.pt > 25 && (!(this.fr || this.intd || this.kicked) || this.pt > 60)) this.endPlay('tackle', B.z);
+      if (this.phase === 'live' && this.skd) this.sackDown(dt); if (this.phase === 'live' && this.pt > 25 && (!(this.fr || this.intd || this.kicked) || this.pt > 60)) this.endPlay('tackle', B.z);
     }
     give(a) { const B = this.ball; B.state = 'held'; B.holder = a; }
     // how a field goal was made or missed, in feet
@@ -1310,6 +1278,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     // ---------- offence ----------
     attack(a, dt, car) {
       const od = this.dir(this.off), B = this.ball, p = this.play; if (p.fake && a === this.hq && B.state === 'snap') { this.vel(a, 0, 0, dt); a.lookAt = B; return; }
+      if (this.kind === 'punt' && !this.kicked && a.as && a.as.rel === 0) return this.steer(a, a.home.x * .86, a.z + od * 6, .97, dt); // only the two gunners may leave before the kick
       if (this.kicked && a.team === this.off && !(car && car.team === a.team)) return this.cover(a, dt); if (car && car.team === a.team && (this.caught || this.intd || this.fr || a.team !== this.off || this.kicked || (this.scr && a.slot !== 'QB'))) return this.escort(a, dt, car);
       if (B.state === 'air') { if (a === B.target) return this.goBall(a, dt, 1, a.go && this.pt - a.go.at < .6 ? a.go.k : null); if (a.path) return this.route(a, dt); if (a.blk) return this.blockMove(a, dt); return this.steer(a, a.x, a.z, .3, dt, 1); }
       if (a.slot === 'QB' && p.form === 'wild') return this.steer(a, a.home.x, this.los + od * min(6, this.pt * 5), .6, dt, 1);
@@ -1324,7 +1293,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     cover(a, dt) { // kick coverage: stay in the lane, then converge on the landing spot
       const L = this.land, d = this.dir(this.off); a.set('run'); if (!L || a.slot === 'K' || a.slot === 'P') return this.steer(a, a.x * .8, this.los + d * 6, .6, dt, 1);
       const up = (L.z - a.z) * d, near = a.as && a.as.safe ? 17 : this.ball.y < 3 ? 1 : 3.5; if (up < near + .5 && Math.abs(L.x - a.x) < near) return this.steer(a, a.x, a.z, .3, dt, 1);
-      this.steer(a, up > 16 ? lerp(a.as ? a.as.lane : a.x, L.x, .35) : L.x + (a.as ? a.as.lane * .14 : 0), L.z - d * near, this.kind === 'punt' ? .93 : { att: .8, safe: .69, bal: .72 }[this.kc.cov] + (this.kc.k === 'sky' ? .05 : 0), dt);
+      this.steer(a, up > 16 ? lerp(a.as ? a.as.lane : a.x, L.x, .35) : L.x + (a.as ? a.as.lane * .14 : 0), L.z - d * near, this.kind === 'punt' ? a.as && a.as.rel === 0 ? G.RT[3] : 1 : { att: .8, safe: .69, bal: .72 }[this.kc.cov] + (this.kc.k === 'sky' ? .05 : 0), dt);
     }
     toMesh(a, dt) {
       const p = this.play, od = this.dir(this.off), m = (this.flip ? -1 : 1) * od, q = this.hq, B = this.ball; a.set('run'); if (p.type !== 'run' || p.style === 'sneak') return this.steer(a, a.x, this.los - 4 * od, .6, dt, 1);
@@ -1375,6 +1344,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       } else if (run) this.steer(a, slotRun, this.los + od * 5, .8, dt, 1); else { a.lookAt = { x: a.x, z: a.z + od * 5 }; this.steer(a, lerp(a.home.x, q.x, .15), this.los - 2.6 * od, .6, dt, 1); }
     }
     escort(a, dt, car) { // team-mate has the ball: block the most dangerous man
+      if (this.kicked && a.team !== this.off && !this.fr && !this.blocked) return this.kickReturnBlock(a, dt);
       const d = this.dir(car.team); a.lk -= dt; if (a.lk <= 0 || !a.tgt || a.tgt.down) { a.lk = .3; let b = null, bc = 1e9; for (const o of this.agents) if (o.team !== a.team && !o.down && !o.eng) { const c = dist(o, car) * .8 + dist(o, a) + ((o.z - car.z) * d < -1 ? 8 : 0); if (c < bc) { bc = c; b = o; } } a.tgt = b; }
       const t = a.tgt; if (t && dist(a, t) < 13) { a.blk = true; const k = .25; this.steer(a, lerp(t.x + t.vx * .25, car.x, k), lerp(t.z + t.vz * .25, car.z, k), .95, dt); } else this.steer(a, a.x + clamp(car.x - a.x, -3, 3), a.z + d * 5, .75, dt); a.set('run');
     }
@@ -1390,11 +1360,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       const od = this.dir(a.team), p = this.play, m = (this.flip ? -1 : 1) * this.dir(this.off); a.lk -= dt;
       const early = !this.fr && a === this.carr && a.team === this.off && (a.z - this.los) * od < .8 && p.type === 'run';
       if (a.lk <= 0) {
-        a.lk = .1; let best = 0, bs = -1e9; const hx = early ? p.hole * m : null;
+        a.lk = .1; let best = 0, bs = -1e9; const hx = early ? p.hole * m : null, cm = this.isHuman(a.team) || a.team !== this.off || this.kicked ? '' : this.clockMode(), ck = cm === 'hurry' ? 1 : cm === 'bleed' || cm === 'milk' ? -1 : 0;
         for (let k = -8; k <= 8; k++) {
           const th = k * .19, dx = sin(th), dz = cos(th) * od; let s = cos(th) * 3.2; const look = 5;
           for (const o of this.agents) { if (o.down || o === a) continue; const ox = o.x - a.x, oz = o.z - a.z, al = ox * dx + oz * dz; if (o.team === a.team) { if (al > 0 && al < 2.2) { const lat = abs(ox * dz - oz * dx); if (lat < .8) s -= 1.6; } continue; } const d = hypot(ox, oz); if (d > 14 || al < -1.5) continue; const px = o.x + o.vx * .3 - a.x, pz = o.z + o.vz * .3 - a.z, al2 = max(0, px * dx + pz * dz), lat = abs(px * dz - pz * dx); const w = o.eng ? .45 : 1; s -= w * max(0, 3.4 - lat * .9) * max(0, 1 - al2 / 13) * 1.5; }
-          const ex = a.x + dx * look; if (abs(ex) > W - 1) s -= (abs(ex) - W + 1) * 1.3; if (hx != null) s -= abs(a.x + dx * abs((this.los + od - a.z) / (abs(dz) + .15)) - hx) * .55; s -= abs(th - (a.th || 0)) * .5; if (s > bs) { bs = s; best = th; }
+          const ex = a.x + dx * look; if (abs(ex) > W - 1) s -= (abs(ex) - W + 1) * 1.3; if (ck > 0 && dx * sign(a.x) < 0 && abs(a.x) > W - 9) s -= 1.1; if (ck < 0 && abs(ex) > W - 2.5) s -= 3; if (hx != null) s -= abs(a.x + dx * abs((this.los + od - a.z) / (abs(dz) + .15)) - hx) * .55; s -= abs(th - (a.th || 0)) * .5; if (s > bs) { bs = s; best = th; }
         }
         a.th = best;
         const o = this.nearest(a, 1 - a.team, q => !q.eng); const nd = dist(a, o); if (nd < 2.4 && a.jukeCd <= 0 && (o.z - a.z) * od > -.3 && random() < .16) this.special(a, random() < .5 ? 'juke' : random() < .5 ? 'spin' : 'stiff', o.x > a.x ? -1 : 1);
@@ -1415,28 +1385,28 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       const od = this.dir(this.off), p = this.play, u = abs(q.home.z - this.los) < 2.5, dep = p.cat === 'quick' ? 5.4 : p.pa ? 8 : 7.2; q.lookAt = { x: q.x * .5, z: q.z + od * 10 }; const tz = this.los - od * (u ? dep - .8 : dep); const pr = this.pressure(q); q.set((q.z - tz) * od > .4 ? 'drop' : 'pocket');
       let sx = 0; if (pr < 3) { const o = this.nearest(q, 1 - q.team); sx = q.x > o.x ? 1.6 : -1.6; } const rx = this.rollX(q); this.steer(q, rx != null ? rx : clamp(q.x + sx, q.home.x - 4, q.home.x + 4), pr < 2.3 && this.pt > 1.8 ? q.z + od * 1.2 : tz, pr < 3 ? .75 : .7, dt, 1);
       this.qbT = (this.qbT || 0) - dt; if (this.qbT > 0 || this.pt < (p.screen ? this.scrn ? 1.1 : .55 : (p.cat === 'quick' ? 1.3 : p.pa ? 2.1 : 1.95) - (this.blitz > 0 ? min(.45, .16 + this.blitz * .12) : 0))) return; this.qbT = .12;
-      const R = this.info[this.off].r, sk = (q.ovr - 78) / 22 + (this.isHuman(this.off) ? 0 : [-.6, 0, .25][this.o.diff] + .5 * (this.oread || 0)), rd = (p.read || RECV).map(s => this.O[OROLES.indexOf(s)]).filter(a => a.path); let b = null, bs = -9;
-      rd.forEach((r, i) => { const e = this.expect(r, q, .9 - sk * .45 + (1 - this.fx.see) * .9); let s = e.ev - max(0, i - (this.pt - 1) * 2.2) * .7; if (r.sit && r.pi < r.path.length - 1) s -= 2.5; if (p.hail) s = e.dp * .2; if (this.solo && r.who === this.solo && !this.isHuman(this.off)) s += this.pt - this.want < 1.6 ? 4.5 : .7; if (r.slot === 'RB' && !p.screen && this.pt < 2.5 && abs(r.home.x) < 6 && r.rt === 'check') s -= 2.5; if (p.screen && SCREEN[r.rt] && (r.pi >= 1 || !this.scrn)) s += 4; if (abs(r.z) > 59) s = -9; if (s > bs) { bs = s; b = r; } });
+      const R = this.info[this.off].r, sk = (q.ovr - 78) / 22 + (this.isHuman(this.off) ? 0 : [-.6, 0, .25][this.o.diff] + .5 * (this.oread || 0)), rd = (p.read || RECV).map(s => this.O[OROLES.indexOf(s)]).filter(a => a.path), tg = (this.fd - this.los) * od, cpu = !this.isHuman(this.off), must = cpu && this.down === 4 && !this.pat, rushy = cpu && this.to[this.off] < 2 && this.hurried(); let b = null, bs = -9;
+      rd.forEach((r, i) => { const e = this.expect(r, q, .9 - sk * .45 + (1 - this.fx.see) * .9); let s = e.ev - max(0, i - (this.pt - 1) * 2.2) * .7; if (r.sit && r.pi < r.path.length - 1) s -= 2.5; if (p.hail) s = e.dp * .2; if (must) s += e.dp >= tg ? 1.4 : e.dp > tg - 3 ? -.6 : -3.2; if (rushy && abs(r.x) > 15) s += 1; if (this.solo && r.who === this.solo && !this.isHuman(this.off)) s += this.pt - this.want < 1.6 ? 4.5 : .7; if (r.slot === 'RB' && !p.screen && this.pt < 2.5 && abs(r.home.x) < 6 && r.rt === 'check') s -= 2.5; if (p.screen && SCREEN[r.rt] && (r.pi >= 1 || !this.scrn)) s += 4; if (abs(r.z) > 59) s = -9; if (s > bs) { bs = s; b = r; } });
       const need = (p.screen ? 5 : p.cat === 'quick' ? 4.6 : 5.6) - max(0, this.pt - (p.cat === 'quick' ? 1.3 : 2)) * 2.3 - (pr < 2.4 ? 1.8 : 0); if (p.hail && this.pt < 3 && pr > 1.8) return;
       if (b && bs > need) { const d = dist(b, q); return this.throwTo(b, d < 17 && (b.vx * b.vx > 20 || d < 10) ? 'bullet' : d > 30 ? 'lob' : 'touch'); }
       if (pr < 1.75 && this.pt > 1.6) { if (random() < .12) { this.scrambling = true; this.scr = true; } else if (random() < .1 && abs(q.x) > 4.5) this.throwAway(q); } if (this.pt > 4.4) random() < .5 && abs(q.x) > 4.5 ? this.throwAway(q) : (this.scrambling = this.scr = true);
     }
     // bootlegs: where the quarterback is rolling to, once the fake is done
     rollX(q) { const p = this.play; return p.roll && this.pt > (p.pa ? .6 : .1) ? q.home.x + p.roll * (this.flip ? -1 : 1) * this.dir(this.off) * 9.5 : null; }
-    throwAway(q) { if (!this.wound) { this.wind = { q, t: 0, r: { x: q.x > 0 ? 40 : -40, z: q.z + this.dir(this.off) * 14 }, go: () => this.throwAway(q) }; q.set('throw', 1); return; } const B = this.ball, s = q.x > 0 ? 1 : -1, od = this.dir(this.off); this.thrown = true; this.passer = q; if (this.grounded && this.isHuman(this.off)) this.grounded(q); q.set('throw'); Object.assign(B, { state: 'air', holder: null, target: null, away: true, sx: q.x, sy: 2, sz: q.z, tx: s * 32, tz: q.z + od * 14, ty: .2, T: 1.3, ft: 0, kind: 'touch' }); this.stats[this.off].att++; this.pst(q).att++; this.emit('throw', { away: true }); }
+    throwAway(q) { if (q.sk) return this.hitThrow(q, null); if (!this.wound) { this.wind = { q, t: 0, r: { x: q.x > 0 ? 40 : -40, z: q.z + this.dir(this.off) * 14 }, go: () => this.throwAway(q) }; q.set('throw', 1); return; } const B = this.ball, s = q.x > 0 ? 1 : -1, od = this.dir(this.off); this.thrown = true; this.passer = q; if (this.grounded && this.isHuman(this.off)) this.grounded(q); q.set('throw'); Object.assign(B, { state: 'air', holder: null, target: null, away: true, flut: false, sx: q.x, sy: 2, sz: q.z, tx: s * 32, tz: q.z + od * 14, ty: .2, T: 1.3, ft: 0, kind: 'touch' }); this.stats[this.off].att++; this.pst(q).att++; this.emit('throw', { away: true }); }
     // aim: {x,z} -1..1, placement from the stick
     throwTo(r, kind, aim) {
-      const B = this.ball, q = B.holder; if (B.state !== 'held' || !q || this.fr || (q.z - this.los) * this.dir(this.off) > .3 || this.thrown) return false;
+      const B = this.ball, q = B.holder; if (B.state !== 'held' || !q || this.fr || (q.z - this.los) * this.dir(this.off) > .3 || this.thrown || this.skd) return false; if (q.sk) return this.hitThrow(q, r);
       if (!this.wound) { if (!this.wind) { this.wind = { q, t: 0, r, go: () => this.throwTo(r, kind, aim) }; q.set('throw', 1); } return true; } // arm goes back first, the ball leaves a moment later
       let T = .5, P = r; const arm = this.val(q, 'thp') - 82, sp = (kind === 'bullet' ? 28 : kind === 'lob' ? 18 : 22.5) * (1 + (kind === 'lob' ? 0 : arm * .003)), far = 62 + arm * .45; for (let i = 0; i < 4; i++) { P = this.predict(r, T); T = max(kind === 'lob' ? 1.15 : .28, hypot(P.x - q.x, P.z - q.z) / sp); }
-      const D = hypot(P.x - q.x, P.z - q.z), pr = this.pressure(q), acc = clamp((this.val(q, 'tha') - 60) / 39, 0, 1), hu = this.isHuman(this.off); let sg = (.62 - acc * .32) * (.35 + D / 21); if (pr < 1.8) sg *= 1.5 + (82 - this.val(q, 'awr')) * .012; if (q.sp > 4.5) sg *= 1.3; if (kind === 'bullet') sg *= 1.08; if (hu) sg *= [.6, .8, 1][this.o.diff]; if (this.play.hail) sg *= 1.4; sg *= this.fx.pass * (1 + (1 - this.fx.see) * .6 * max(0, D - 14) / 20); if (this.o.sky) sg *= 1 + this.o.sky.wind * .008 * max(0, D - 18) / 20;
+      const D = hypot(P.x - q.x, P.z - q.z), pr = this.pressure(q), acc = clamp((this.val(q, 'tha') - 60) / 39, 0, 1), hu = this.isHuman(this.off); let sg = (.62 - acc * .32) * (.35 + D / 21); if (pr < 1.8) sg *= 1.5 + (82 - this.val(q, 'awr')) * .012; if (q.sp > 4.5) sg *= 1.3; if (kind === 'bullet') sg *= 1.08; if (hu) sg *= [.6, .8, 1][this.o.diff]; if (this.play.hail) sg *= 1.4; if (this.hurry) sg *= this.hurry; sg *= this.fx.pass * (1 + (1 - this.fx.see) * .6 * max(0, D - 14) / 20); if (this.o.sky) sg *= 1 + this.o.sky.wind * .008 * max(0, D - 18) / 20;
       let tx = P.x + gauss() * sg, tz = P.z + gauss() * sg; if (aim) { tx += aim.x * 1.5; tz += aim.z * 1.5; } if (D > far) { const k = far / D; tx = q.x + (tx - q.x) * k; tz = q.z + (tz - q.z) * k; }
-      Object.assign(B, { state: 'air', holder: null, target: r, away: false, sx: q.x, sy: 2.15, sz: q.z, tx, tz, ty: 1.55, T, ft: 0, kind, tried: new Set() }); this.thrown = true; this.passer = q; this.air = (P.z - this.los) * this.dir(this.off); q.face = atan2(tx - q.x, tz - q.z); q.set('throw'); this.stats[this.off].att++; this.pst(q).att++;
+      Object.assign(B, { state: 'air', holder: null, target: r, away: false, flut: false, sx: q.x, sy: 2.15, sz: q.z, tx, tz, ty: 1.55, T, ft: 0, kind, tried: new Set() }); this.thrown = true; this.passer = q; this.air = (P.z - this.los) * this.dir(this.off); q.face = atan2(tx - q.x, tz - q.z); q.set('throw'); this.stats[this.off].att++; this.pst(q).att++;
       for (const o of this.D) o.react = (.12 + random() * .2 + (1 - this.fx.see) * .16 - (o.as && o.as.t === 'zone' ? .05 : 0)) * (1 - .6 * (this.read || 0)); if (hu) { this.ctrl = r; this.steered = false; this.emit('ctrl'); } this.emit('throw', { kind, slot: r.slot }); return true;
     }
     passFlight(dt) {
       const B = this.ball; B.ft += dt; const k = B.ft / B.T; B.x = lerp(B.sx, B.tx, k); B.z = lerp(B.sz, B.tz, k); B.y = B.sy + (B.ty - B.sy) * k + .5 * GR * B.T * B.T * k * (1 - k); B.vx = (B.tx - B.sx) / B.T; B.vz = (B.tz - B.sz) / B.T; B.vy = (B.ty - B.sy) / B.T + .5 * GR * B.T * (1 - 2 * k);
-      if (B.away) { if (k >= 1) { B.state = 'loose'; this.passDone('Thrown away'); } return; }
+      if (B.away) { if (B.flut && B.ft > .16 && B.y < 2.5) for (const o of this.D) if (!o.down && !o.eng && !B.tried.has(o) && hypot(o.x - B.x, o.z - B.z) < .9) { B.tried.add(o); if (random() < .3) return this.intercept(o); } if (k >= 1) { B.state = 'loose'; this.passDone(B.flut ? 'He was hit as he threw' : 'Thrown away'); } return; }
       if (B.ft > .2 && k < .93 && B.y < 2.75) for (const o of this.D) if (!o.down && !o.eng && !B.tried.has(o)) { const d = hypot(o.x - B.x, o.z - B.z); if (d < .85) { B.tried.add(o); const r = random(), u = o === this.ctrl && this.steered ? .15 : 0, go = this.goK(o), pi = go === 'swat' ? .02 : go ? .32 : .06 + u * .5, pb = go === 'swat' ? .8 : go ? .3 : .24 + u * .5; if (r < pi) return this.intercept(o); if (r < pi + pb) return this.deflect(o); } }
       if (k >= 1) this.arrive();
     }
@@ -1465,18 +1435,22 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     defend(a, dt, car) {
       const od = this.dir(this.off), B = this.ball; a.set('run'); if (a.react > 0) { a.react -= dt; if (!(this.thrown && !car)) { this.vel(a, a.vx * .5, a.vz * .5, dt); if (a.as && a.as.t === 'rush' && this.pt < .4) a.set('stance3'); return; } }
       if (car && car.team !== a.team && (this.caught || this.intd || this.fr || this.kicked || this.scr || (this.handed || this.kept) && this.pt - this.handT > (a.as && a.as.t === 'rush' ? .05 : this.dHold(a)) || (car.slot === 'QB' && ((car.z - this.los) * od > -.4 || this.play.style === 'sneak')))) return this.pursue(a, dt, car);
-      if (this.kicked || this.kind === 'kickoff') return this.kickReturnBlock(a, dt);
+      if (this.kicked || this.kind === 'kickoff' || this.kind === 'punt' && a.as && a.as.t === 'kblock') return this.kickReturnBlock(a, dt);
       if (B.state === 'air') { const r = B.T - B.ft, d = hypot(B.tx - a.x, B.tz - a.z); const can = d < a.max * r + 5.5; if (!B.away && can && a.as && a.as.t !== 'rush') { const tr = B.target, k = d < 3 ? 0 : .12; this.steer(a, lerp(B.tx, tr.x, k), lerp(B.tz, tr.z, k), 1, dt, 1); this.easy(a, tr, r); if (r < .25 && d < 1.8) a.set('catch'); return; } return this.steer(a, B.tx, B.tz, .8, dt); }
       const as = a.as; if (!as) return; if (as.t === 'rush') return this.rush(a, dt, car);
       if (a.bite > 0 && this.pt > .25) { a.bite -= dt; return this.steer(a, a.x * .7, this.los + od * 1.5, .75, dt); }
-      if (as.t === 'spy') { const q = this.A('QB'); a.lookAt = q; return this.steer(a, q.x * .85, this.los + od * 4.5, .85, dt, 1); } if (as.t === 'man') return this.man(a, dt, as.r); if (as.t === 'zone') return this.zone(a, dt, as, car); return this.steer(a, a.x, a.z, .3, dt, 1);
+      if (as.t === 'spy') return this.watchQB(a, dt); if (as.eye && this.broke()) return this.watchQB(a, dt); if (as.t === 'man') return this.man(a, dt, as.r); if (as.t === 'zone') return this.zone(a, dt, as, car); return this.steer(a, a.x, a.z, .3, dt, 1);
     }
     // a defender with his eyes on the ball holds off the receiver until it arrives. Good cover men judge it better
     easy(a, r, left) {
       if (!r || left < .12) return; const dx = r.x - a.x, dz = r.z - a.z, d = hypot(dx, dz) || 1e-3; if (d > 1.9) return; const ux = dx / d, uz = dz / d, cl = (a.vx - r.vx) * ux + (a.vz - r.vz) * uz; if (a.care === undefined || a.careN !== this.phaseN) { a.careN = this.phaseN; a.care = random() < .95 + (this.val(a, 'cov') - 78) * .003 ? 1 : 0; } const ok = max(0, d - .92) * 5; if (cl > ok) { const f = (cl - ok) * a.care; a.vx -= ux * f; a.vz -= uz * f; a.x -= ux * f / 60; a.z -= uz * f / 60; }
     }
     dHold(a) { const lb = /LB/.test(a.role); return (1 - .7 * (this.read || 0)) * (this.dplay && this.dplay.run ? .6 : 1) * (lb ? .18 + (a.id % 3) * .06 : a.as && a.as.deep ? .55 : .38); }
-    rush(a, dt, car) { const q = car || this.A('QB'), od = this.dir(this.off); const far = (a.z - q.z) * od > 3, lx = a.as.lane; this.steer(a, far && abs(lx) > 3.5 ? lerp(q.x, lx, .45) : q.x + q.vx * .15, q.z + q.vz * .15, .97, dt); }
+    // has the quarterback left the pocket, or is he about to?
+    broke() { const q = this.A('QB'), od = this.dir(this.off); return !this.handed && !this.thrown && (abs(q.x - q.home.x) > 3.4 || (q.z - this.los) * od > -2.6 && this.pt > 1 || q.vz * od > 2.6 && this.pt > 1); }
+    // the man on the quarterback: mirror him from in front, and go get him the moment he takes off
+    watchQB(a, dt) { const q = this.A('QB'), od = this.dir(this.off); a.lookAt = q; if (this.pt > .6 && this.broke()) { const t = min(.6, dist(a, q) / 14); return this.steer(a, q.x + q.vx * t, q.z + q.vz * t + (dist(a, q) > 4 ? od * .8 : 0), 1, dt); } return this.steer(a, q.x * .9 + q.vx * .15, this.los + od * 4.2, .9, dt, 1); }
+    rush(a, dt, car) { const q = car || this.A('QB'), od = this.dir(this.off); if (this.contain && abs(a.as.lane) > 3 && dist(a, q) > 1.7 && !this.scr) return this.steer(a, q.x + sign(a.as.lane) * 1.9, q.z + q.vz * .15 + od * .4, .97, dt); /* stay outside him */ const far = (a.z - q.z) * od > 3, lx = a.as.lane; this.steer(a, far && abs(lx) > 3.5 ? lerp(q.x, lx, .45) : q.x + q.vx * .15, q.z + q.vz * .15, .97, dt); }
     man(a, dt, r) {
       const od = this.dir(this.off), sk = clamp((this.val(a, 'cov') - (r.who ? this.val(r, 'rte') - 80 : 0) * .45 - 60) / 39, 0, 1) + this.dSkill, lag = .16 - sk * .1; const up = (r.z - a.z) * od, cush = this.pt < 1.1 ? clamp(3.4 - this.pt * 3.4, .1, 3) : .3, ins = -sign(r.x) * .45; a.mv = a.mv || { x: 0, z: 0 }; const k = min(1, dt * (4.6 + sk * 4)); a.mv.x += (r.vx - a.mv.x) * k; a.mv.z += (r.vz - a.mv.z) * k;
       const tx = r.x + a.mv.x * (.22 - lag) + ins, tz = r.z + a.mv.z * (.24 - lag) + od * cush; if (up < -5 && this.pt < 1) { a.lookAt = r; return this.steer(a, lerp(a.x, tx, .7), a.z + od * 2, .45, dt); } this.steer(a, tx, tz, .985 + (up > .3 ? .05 : 0), dt, 1);
@@ -1493,7 +1467,6 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       if (a.as && a.as.safe && this.kicked && behind > 0 && ds > 8) { a.lookAt = car; return this.steer(a, lerp(car.x, a.as.lane, .3), max(behind, 8) * d + car.z + (behind < 13 ? d * 2 : 0), .75, dt); } // kickoff safeties stay in front of the returner
       if (a.as && a.as.t === 'cover' && ds > 14) tx = lerp(tx, a.as.lane, .5); this.steer(a, clamp(tx, -W, W), tz, behind > -1 || ds < 3 ? 1 : 1, dt);
     }
-    kickReturnBlock(a, dt) { const d = this.dir(this.off); if (a === this.ret) return this.fieldKick(a, dt); a.set('run'); const back = this.kind === 'kickoff' ? 1 : .6, sd = -(this.st ? this.st.side : 0) * d; this.steer(a, a.home.x * (sd ? .55 : .7) + sd * 11 * -1, a.home.z + d * 14 * back, .7, dt, 1); }
 
     // ---------- pass rush moves ----------
     // the blocker your man is on, or about to meet
@@ -1514,7 +1487,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     // ---------- blocking contests ----------
     blocks(dt) {
       for (const b of this.agents) {
-        if (!b.blk || b.down || b.eng || b.stun > 0 || b.cool > 0) continue; for (const o of this.agents) { if (o.team === b.team || o.down || o.eng || o.immune === b && o.shed > 0) continue; if (o === this.ball.holder) continue; const d = dist(o, b); if (d < 1.05) { if (this.kind !== 'kickoff' || this.kicked) { const run = this.play.type === 'run'; if (this.onBlock) this.onBlock(b, o); b.eng = o; o.eng = b; const e = (this.val(b, 'blk') - this.val(o, 'rsh') - (this.play.type === 'run' ? 2 : 0)) / 25, base = this.play.type === 'pass' && !this.caught ? 2.75 : 1.08, hb = this.isHuman(b.team) ? [.35, 0, -.1][this.o.diff] : [-.1, 0, .15][this.o.diff]; b.engT = max(.35, base * (1 + e * .5 + hb) * (.45 + random() * .95) * (OLINE.includes(b.slot) || b.slot === 'TE' || b.role === 'FB' || b.role === 'TE2' ? 1 : .62) * (run && !this.handed && !this.kept ? { draw: 2, read: 1.75, jet: 1.5, counter: 1.35, sneak: 1.5 }[this.play.style] || (this.play.late ? 2.1 : 1) : 1) * (this.kind === 'punt' || this.kind === 'kickoff' ? .75 : 1) * (b.team === this.off ? 1 - .24 * (this.read || 0) : 1)); b.push = run ? clamp((this.play.style === 'sneak' ? 1.9 : .9) + e * .9 + gauss() * .7, -.6, 2.3) : -.55 - random() * .5 + e * .4; b.set('block'); o.set('block'); this.emit('hit', { v: .25 }); break; } } }
+        if (!b.blk || b.down || b.eng || b.stun > 0 || b.cool > 0) continue; for (const o of this.agents) { if (o.team === b.team || o.down || o.eng || o.immune === b && o.shed > 0) continue; if (o === this.ball.holder) continue; const d = dist(o, b); if (d < 1.05) { if (this.kind !== 'kickoff' || this.kicked) { const run = this.play.type === 'run'; if (this.onBlock) this.onBlock(b, o); b.eng = o; o.eng = b; const e = (this.val(b, 'blk') - this.val(o, 'rsh') - (this.play.type === 'run' ? 2 : 0)) / 25, base = this.play.type === 'pass' && !this.caught ? 2.75 : 1.08, hb = this.isHuman(b.team) ? [.35, 0, -.1][this.o.diff] : [-.1, 0, .15][this.o.diff]; b.engT = max(.35, base * (1 + e * .5 + hb) * (.45 + random() * .95) * (OLINE.includes(b.slot) || b.slot === 'TE' || b.role === 'FB' || b.role === 'TE2' ? 1 : .62) * (run && !this.handed && !this.kept ? { draw: 2, read: 1.75, jet: 1.5, counter: 1.35, sneak: 1.5 }[this.play.style] || (this.play.late ? 2.1 : 1) : 1) * (this.kind === 'punt' || this.kind === 'kickoff' ? .75 : 1) * (b.team === this.off ? 1 - .24 * (this.read || 0) : 1)); b.push = b.team !== this.off && this.punting && (this.kicked || this.kind === 'punt') ? (b.engT = this.holdT(b, o, e, hb), b.push) : run ? clamp((this.play.style === 'sneak' ? 1.9 : .9) + e * .9 + gauss() * .7, -.6, 2.3) : -.55 - random() * .5 + e * .4; b.set('block'); o.set('block'); this.emit('hit', { v: .25 }); break; } } }
       }
       for (const o of this.agents) if (o.shed > 0) o.shed -= dt;
     }
@@ -1530,7 +1503,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     }
     collide(dt) { const A = this.agents, sn = this.play.style === 'sneak' ? this.ball.holder : null; for (let i = 0; i < 22; i++) { const a = A[i]; if (a.down) continue; for (let j = i + 1; j < 22; j++) { const b = A[j]; if (b.down || a.eng === b) continue; if (sn && a.team === b.team && (a === sn || b === sn)) continue; const dx = b.x - a.x, dz = b.z - a.z, d = hypot(dx, dz); if (d < .72 && d > 1e-4) { const p = (.72 - d) / d * .5 * (a.team === b.team ? .5 : 1), m = a.mass / (a.mass + b.mass); a.x -= dx * p * (1 - m); a.z -= dz * p * (1 - m); b.x += dx * p * m; b.z += dz * p * m; const nx = dx / d, nz = dz / d, vn = (a.vx - b.vx) * nx + (a.vz - b.vz) * nz; if (vn > 0) { if (vn > 1.4) { a.bump = { x: -nx * vn * (1 - m), z: -nz * vn * (1 - m) }; b.bump = { x: nx * vn * m, z: nz * vn * m }; } const j = vn * (a.team === b.team ? .25 : .5); a.vx -= nx * j * (1 - m); a.vz -= nz * j * (1 - m); b.vx += nx * j * m; b.vz += nz * j * m; if (vn > 3 && a.team !== b.team) { const q = (vn - 2) * .2; this.shove(a, -nx * q * (1 - m), -nz * q * (1 - m), b); this.shove(b, nx * q * m, nz * q * m, a); } } } } } }
     // between plays nobody is hitting anybody, but they still walk around each other, and around the men on the ground, instead of through them
-    mingle(dt) { const A = this.agents, set = this.phase === 'presnap', top = 5 * dt; for (let i = 0; i < 22; i++) { const a = A[i]; for (let j = i + 1; j < 22; j++) { const b = A[j], g = a.down && b.down ? 0 : a.down || b.down ? .95 : .8; if (!g || a.eng === b) continue; const dx = b.x - a.x, dz = b.z - a.z, d = hypot(dx, dz); if (d >= g) continue; const fa = a.down || set && a.x === a.home.x && a.z === a.home.z, fb = b.down || set && b.x === b.home.x && b.z === b.home.z; if (fa && fb) continue; const nx = d > 1e-3 ? dx / d : sin(i * 2.4 + j), nz = d > 1e-3 ? dz / d : cos(i * 2.4 + j), p = min(top, (g - d) * .5), x = (nx + nz * .5) * p, z = (nz - nx * .5) * p; if (!fa) { a.x -= x * (fb ? 2 : 1); a.z -= z * (fb ? 2 : 1); } if (!fb) { b.x += x * (fa ? 2 : 1); b.z += z * (fa ? 2 : 1); } } } } // both step to their right
+    mingle(dt) { const A = this.agents, set = this.phase === 'presnap', top = 5 * dt; for (let i = 0; i < 22; i++) { const a = A[i]; for (let j = i + 1; j < 22; j++) { const b = A[j], g = a.down && b.down ? 0 : a.down || b.down ? .95 : .8; if (!g || a.eng === b) continue; const dx = b.x - a.x, dz = b.z - a.z, d = hypot(dx, dz); if (d >= g) continue; if (set && this.phaseT > 6) continue; const fa = a.down || set && a.x === a.home.x && a.z === a.home.z, fb = b.down || set && b.x === b.home.x && b.z === b.home.z; if (fa && fb) continue; const nx = d > 1e-3 ? dx / d : sin(i * 2.4 + j), nz = d > 1e-3 ? dz / d : cos(i * 2.4 + j), p = min(top, (g - d) * .5), x = (nx + nz * .5) * p, z = (nz - nx * .5) * p; if (!fa) { a.x -= x * (fb ? 2 : 1); a.z -= z * (fb ? 2 : 1); } if (!fb) { b.x += x * (fa ? 2 : 1); b.z += z * (fa ? 2 : 1); } } } } // both step to their right
     // balance. A man is a weight standing on two feet. Hit him and the weight starts to tip; he stays up only if he can get his feet back under it in time.
     // tp: how far his weight is past his feet and how fast it is going (yards, yards a second), and who did it
     shove(a, x, z, by) { if (a.down || a.eng || a.drag || a.grnd || a.diving || a.diveT > 0) return; const t = a.tp || (a.tp = { x: 0, z: 0, vx: 0, vz: 0, by: null }); t.vx += x; t.vz += z; if (by) t.by = by; }
@@ -1552,12 +1525,12 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     }
     tackles(c, dt) {
       if (c.sliding || this.ez && !this.ez.out && this.ez.kn != null) return; if (c.grnd) { const o = this.agents.find(o => o.team !== c.team && !o.down && !(o.stun > 0) && dist(o, c) < 1.12); if (o) { o.wrap = c; o.set('tackle', 1); o.down = true; o.stun = 2; this.tackler = o; this.emit('tackle', { v: .4, by: o, a: c }); this.pst(o).tkl++; this.endPlay('tackle', c.z); } return; }
-      if (c.drag) return this.dragging(c, dt);
+      if (c.sk || this.skd) return; if (c.drag) return this.dragging(c, dt);
       if (this.play.type === 'pass' && c.slot === 'QB' && this.pt < .35) return; for (const o of this.agents) {
         if (o.team === c.team || o.down || o.cool > 0 || o.stun > 0) continue; const d = dist(o, c), u = o === this.ctrl, dv = o.dive > 0; if (dv) o.dive -= dt; const reach = dv ? 1.5 : o.eng ? .8 : 1.02; if (d > reach || c.cool > .08) continue; if (o.eng && random() > .02) continue;
-        const hu = this.isHuman(o.team), hc = this.isHuman(c.team); const brk = c.tuck ? this.val(c, 'str') : c.juke > 0 && c.move !== 'stiff' ? this.val(c, 'agi') : (this.val(c, 'str') + this.val(c, 'agi')) / 2; let p = .9 + (this.val(o, 'tak') - brk) / 130 + (dv ? .08 : 0) + (u ? .06 : 0); if (c.slot === 'QB' && c.team === this.off) p += .06; if (c.diving) p += .12; if (c.juke > 0) p -= c.move === 'juke' ? .42 : c.move === 'spin' ? .38 : .3; const helpers = this.agents.filter(q => q.team === o.team && !q.down && q !== o && dist(q, c) < 1.6).length; p += helpers * .1; if (hc) p -= [.13, 0, -.04][this.o.diff]; if (hu) p += [.08, 0, -.03][this.o.diff]; if (/RB|FB|TE/.test(c.role)) p -= .04; if (c === this.carr && c.slot === 'QB') p -= .1; if (this.play.style === 'sneak' && c.slot === 'QB' && (c.z - this.los) * this.dir(this.off) < 1.6) p -= this.play.push ? .44 : .32; if (this.kicked) p += .1; const front = (o.x - c.x) * c.vx + (o.z - c.z) * c.vz > 0; if (c.tp) p += min(.12, hypot(c.tp.x, c.tp.z) * .25); if (c.tuck) p += front ? -.17 : .04; else if (c.sprint && front && hc) p += .05;
+        const hu = this.isHuman(o.team), hc = this.isHuman(c.team); const brk = c.tuck ? this.val(c, 'str') : c.juke > 0 && c.move !== 'stiff' ? this.val(c, 'agi') : (this.val(c, 'str') + this.val(c, 'agi')) / 2; let p = .9 + (this.val(o, 'tak') - brk) / 130 + (dv ? .08 : 0) + (u ? .06 : 0); if (c.slot === 'QB' && c.team === this.off) p += .02; if (c.diving) p += .12; if (c.juke > 0) p -= c.move === 'juke' ? .42 : c.move === 'spin' ? .38 : .3; const helpers = this.agents.filter(q => q.team === o.team && !q.down && q !== o && dist(q, c) < 1.6).length; p += helpers * .1; if (hc) p -= [.13, 0, -.04][this.o.diff]; if (hu) p += [.08, 0, -.03][this.o.diff]; if (/RB|FB|TE/.test(c.role)) p -= .04; if (c === this.carr && c.slot === 'QB') p -= .1; if (this.play.style === 'sneak' && c.slot === 'QB' && (c.z - this.los) * this.dir(this.off) < 1.6) p -= this.play.push ? .44 : .32; if (this.kicked) p += this.kind === 'punt' ? G.RT[4] : .1; const front = (o.x - c.x) * c.vx + (o.z - c.z) * c.vz > 0; if (c.tp) p += min(.12, hypot(c.tp.x, c.tp.z) * .25); if (c.tuck) p += front ? -.17 : .04; else if (c.sprint && front && hc) p += .05;
         p -= clamp((c.sp * c.mass - o.sp * o.mass) * .014, -.07, .1) + ((o.vx * c.vx + o.vz * c.vz) > 0 && c.sp > 6 && !dv ? .03 : 0); // power and angle
-        if (random() < clamp(p, .12, .97)) { const pw = c.mass * c.sp / (o.mass * (o.sp + 1.5)); if (!helpers && !c.tuck && !c.diving && c.sp > 2.8 && this.pt - c.mvT > .5 && !(c.slot === 'QB' && (c.z - this.los) * this.dir(c.team) < 0) && random() < clamp((pw - .45) * .5 + (this.val(c, 'str') - this.val(o, 'tak')) / 130, .06, .62)) { const d = .42 + random() * .5; c.drag = { o, t: d, d, v: clamp(1.7 + pw * 1.2, 2, 4) }; c.bump = { x: (o.vx - c.vx) * .4, z: (o.vz - c.vz) * .4 }; o.wrap = c; o.set('tackle', 1); o.down = true; o.stun = 1; this.emit('hit', { v: .7 }); return; } return this.tackled(c, o, dv); }
+        if (random() < clamp(p, .12, .97)) { if (this.sackSpot(c)) return this.sackHit(c, o, dv); const pw = c.mass * c.sp / (o.mass * (o.sp + 1.5)); if (!helpers && !c.tuck && !c.diving && c.sp > 2.8 && this.pt - c.mvT > .5 && !(c.slot === 'QB' && (c.z - this.los) * this.dir(c.team) < 0) && random() < clamp((pw - .45) * .5 + (this.val(c, 'str') - this.val(o, 'tak')) / 130, .06, .62)) { const d = .42 + random() * .5; c.drag = { o, t: d, d, v: clamp(1.7 + pw * 1.2, 2, 4) }; c.bump = { x: (o.vx - c.vx) * .4, z: (o.vz - c.vz) * .4 }; o.wrap = c; o.set('tackle', 1); o.down = true; o.stun = 1; this.emit('hit', { v: .7 }); return; } return this.tackled(c, o, dv); }
         c.bump = { x: (o.vx - c.vx) * .45 * o.mass / c.mass, z: (o.vz - c.vz) * .45 * o.mass / c.mass }; { const g = (c.tuck ? .1 : c.juke > 0 ? .07 : .12) + random() * .2, k = o.mass / (o.mass + c.mass) * g; this.shove(c, (o.vx - c.vx) * k, (o.vz - c.vz) * k, o); } if (c.juke > 0 && !dv && !u && random() < .5) { o.cool = 1; o.stun = .75; o.set('stumble', 1); this.shove(o, o.vx * .26 + (o.x - c.x) * .6, o.vz * .26 + (o.z - c.z) * .6, c); this.emit('broken', { a: c }); c.cool = .16; continue; } o.cool = 1.1; o.stun = .6 + random() * .4; o.down = true; o.wrap = null; o.set('dive', 1); const kp = c.tuck ? .9 : .88; c.vx *= kp; c.vz *= kp; c.cool = .16; if (c.tuck) { const l = c.sp || 1; o.vx = c.vx / l * 5; o.vz = c.vz / l * 5; o.stun += .4; } this.emit('broken', { a: c, truck: c.tuck }); }
     }
     tackled(c, o, big, held, trip) { // trip: he lost his feet after the contact, whoever caused it may be yards away
@@ -1566,8 +1539,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       { const l = hypot(o.vx, o.vz) || 1, f = clamp((o.sp * o.mass + 2.5) / c.mass, 2, 9) * (big ? 1.25 : 1); c.hit = { x: (o.sp > 1 ? o.vx / l : (c.x - o.x) / (dist(c, o) || 1)) * f, z: (o.sp > 1 ? o.vz / l : (c.z - o.z) / (dist(c, o) || 1)) * f }; if (!trip) o.wrap = c; c.wrap = null; } if (trip) c.hit = trip; else c.hit.low = !!big; c.drag = c.tp = null; c.stm = 0; c.set('fall', 1); if (!held && !trip) o.set('tackle', 1);
       for (const q of this.agents) if (q !== o && q !== this.ctrl && q.team === o.team && !q.down && !q.eng && !(q.stun > 0) && dist(q, c) < 2 && (c.x - q.x) * q.vx + (c.z - q.z) * q.vz > 1.5 && random() < .55) { q.wrap = c; q.set('tackle', 1); q.down = true; q.stun = 2.6; c.hit.x += q.vx * .25; c.hit.z += q.vz * .25; } // others pile on
        c.down = true; c.stun = 3; if (!trip) { o.down = true; o.stun = 3; const mx = c.vx * .45 + o.vx * .35, mz = c.vz * .45 + o.vz * .35; c.vx = o.vx = mx; c.vz = o.vz = mz; } this.emit('tackle', { v: clamp(cl / 13, .35, 1.2), hard, by: o, a: c }); this.pst(o).tkl++; this.tackler = o; if (this.onTackle) this.onTackle(c, o); if (this.o.sta !== 'off') c.fit.e = max(0, c.fit.e - .05); this.maybeHurt(c, hard); if (random() < .5) this.maybeHurt(o, hard);
-      if (random() < this.fumbleOdds(c, o, sack, hard, big, air) && !this.pat) { this.fumTeam = c.team; this.fumbled = true; this.emit('fumble', { a: c }); const B = this.ball; B.state = 'loose'; B.holder = null; B.vx = c.vx + gauss() * 4; B.vz = c.vz + gauss() * 4; B.vy = 3; c.stun = 1.4; o.stun = 1.2; this.looseT = 0; if (sack) this.sackFum = true; if (!this.fr && !this.intd) this.fumZ = c.z; this.fr = null; return; }
-      if (sack) { this.pst(o).sack++; } const d = this.dir(c.team), fwd = clamp((c.vz * c.mass + c.hit.z * .5) * d * .13, -.5, 1.1) + (c.tuck ? .8 : air ? .9 : 0); this.endPlay(sack ? 'sack' : 'tackle', c.z + d * fwd);
+      if ((this.strips || !(sack && this.hitZ != null) && random() < this.fumbleOdds(c, o, sack, hard, big, air)) && !this.pat) { this.fumTeam = c.team; this.fumbled = true; this.emit('fumble', { a: c }); const B = this.ball; B.state = 'loose'; B.holder = null; B.vx = c.vx + gauss() * 4; B.vz = c.vz + gauss() * 4; B.vy = 3; c.stun = 1.4; o.stun = 1.2; this.looseT = 0; if (sack) { this.sackFum = true; this.looseRush(); } if (!this.fr && !this.intd) this.fumZ = c.z; this.fr = null; return; }
+      if (sack) { this.pst(o).sack++; this.skd = { t: 0, z: this.hitZ != null ? this.hitZ : c.z }; return; } const d = this.dir(c.team), fwd = clamp((c.vz * c.mass + c.hit.z * .5) * d * .13, -.5, 1.1) + (c.tuck ? .8 : air ? .9 : 0); this.endPlay(sack ? 'sack' : 'tackle', c.z + d * fwd);
     }
     // how loose the ball is: wrapped up is safest, a full sprint is risky, being hit in the middle of a juke or spin is worse, and stretched out in the air is the worst
     fumbleOdds(c, o, sack, hard, big, air) { let f = (sack ? .05 : hard ? .018 : .008) * clamp(1 + (80 - this.val(c, 'car')) * .03, .45, 2); if (o === this.ctrl && big) f *= 2; f *= this.fx.fum; if (this.kicked) f *= .45; if (c.tuck) return f * .2; if (air) return max(f, .012 * this.fx.fum) * 4.5; if (c.sprint) f *= 1.8; if (this.pt - c.mvT < .6) f *= c.move === 'stiff' ? 1.3 : 2.4; return f; }
@@ -1631,7 +1604,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     }
     startKick(aim, pow) {
       if (this.keep0) this.keep0(1); this.ks = Object.assign({}, BOOT[this.kind]);
-      this.phase = 'live'; this.phaseT = 0; this.pt = 0; this.kicked = false; this.fr = null; this.slid = this.ez = null; this.dozy = 1; this.catchT = 0; this.handed = false; this.caught = this.intd = null; this.thrown = false; this.scr = false; this.scrambling = false; this.kk = { aim, pow }; const B = this.ball, d = this.dir(this.off); for (const a of this.O) { a.blk = this.kind !== 'kickoff' && a.slot !== 'K' && a.slot !== 'P' && a !== this.holder && abs(a.home.x) < 10; } for (const a of this.D) { a.react = .1; } this.emit('snap', { kick: 1 });
+      this.phase = 'live'; this.phaseT = 0; this.pt = 0; this.kicked = false; this.fr = null; this.slid = this.ez = null; this.dozy = 1; this.catchT = 0; this.handed = false; this.caught = this.intd = null; this.thrown = false; this.scr = false; this.scrambling = false; this.kk = { aim, pow }; const B = this.ball, d = this.dir(this.off); for (const a of this.O) { a.blk = this.kind !== 'kickoff' && a.slot !== 'K' && a.slot !== 'P' && a !== this.holder && abs(a.home.x) < 10; } this.mkT = 0; for (const a of this.D) { a.react = .1; a.blk = false; } this.emit('snap', { kick: 1 });
       if (this.kind !== 'kickoff') { this.assignBlocks(); const to = this.kind === 'fg' ? this.holder : this.A('P'); B.state = 'snap'; B.t0 = 0; B.dur = this.kind === 'fg' ? .42 : .62; B.to = to; B.fx = 0; B.fz = this.los; } this.looseT = 0; this.fumbled = false; if (this.kind === 'fg') this.stats[this.off].fga = (this.stats[this.off].fga || 0) + (this.pat ? 0 : 1);
     }
     kickLive(dt, I) {
@@ -1669,8 +1642,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       const push = hu ? [.65, .4, .2][this.o.diff] : .8; // how much of the crosswind he allows for by himself. The rest is up to whoever aims
       if (this.kind === 'fg') { const th = .72, v = this.leg(this.fgLeg(this.off, pow), th, 3.6, B.dk = .0068, .2), to = 60 * d, dst = abs(to - B.z), ang = aim * (hu ? [.1, .125, .15][this.o.diff] : .085) * (1 - (this.val(this.O[0], 'kac') - 82) * .012) * this.fx.kick, go = a => { B.vy = v * sin(th); B.vz = d * v * cos(th) * cos(a); B.vx = v * cos(th) * sin(a); }, in0 = -B.x * .9 / dst; go(in0); const w = this.follow(B, -9, to).x; go(in0 - (w - B.x * .1) / dst * push + ang); return; }
       if (this.kind === 'kickoff' && (this.kc.k === 'onside' || this.kc.k === 'squib')) return this.lowKick(aim, pow);
-      const punt = this.kind === 'punt', sky = this.high || !punt && this.kc.k === 'sky', far = this.val(this.O[0], 'kpw') - 80, dst = (punt ? (59 + far * .35) * (.45 + pow * .55) + gauss() * 2.5 : (70 + far * .35) * (.5 + pow * .5) + gauss() * 2) * (sky ? punt ? .86 : .8 : 1), th = (punt ? sky ? 1.08 : .98 : sky ? 1 : .8) + gauss() * .02, v = this.leg(dst, th, .3, B.dk = punt ? .006 : .0068, max(.2, B.y)), go = a => { B.vy = v * sin(th); B.vz = d * v * cos(th) * cos(a); B.vx = v * cos(th) * sin(a); }; go(0); const w = this.follow(B); go(-(w.x - B.x) / max(20, abs(w.z - B.z)) * push + aim * .33); this.land = this.follow(B); if (punt) this.stats[this.off].punts++;
-      for (const a of this.O) { a.blk = false; if (a.eng) this.release(a); }
+      const punt = this.kind === 'punt', sky = this.high || !punt && this.kc.k === 'sky', far = this.val(this.O[0], 'kpw') - 80, dst = (punt ? (59 + far * .35) * (.45 + pow * .55) + gauss() * 2.5 : (70 + far * .35) * (.5 + pow * .5) + gauss() * 2) * (sky ? punt ? .86 : .8 : 1), th = (punt ? sky ? 1.1 : 1.02 : sky ? 1 : .8) + gauss() * .02, v = this.leg(dst, th, .3, B.dk = punt ? .006 : .0068, max(.2, B.y)), go = a => { B.vy = v * sin(th); B.vz = d * v * cos(th) * cos(a); B.vx = v * cos(th) * sin(a); }; go(0); const w = this.follow(B); go(-(w.x - B.x) / max(20, abs(w.z - B.z)) * push + aim * .33); this.land = this.follow(B); if (punt) this.stats[this.off].punts++;
+      for (const a of this.O) { a.blk = false; if (a.eng && !a.eng.jam) this.release(a); }
     }
     // onside and squib kicks stay near the turf
     lowKick(aim, pow) {
@@ -1682,7 +1655,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
     // ---------- results ----------
     to2(res, t, z) { res.to = { t, z, down: 1, tg: 10 }; this.nx = () => this.change(t, z); }
-    endPlay(why, z) { for (const a of this.agents) a.drag = null;
+    endPlay(why, z) { for (const a of this.agents) a.drag = a.sk = a.grip = null;
       if (this.phase !== 'live') return; if (this.fr && h0(this.ball) && h0(this.ball).team !== this.fr.team) this.fr = h0(this.ball); const t = this.off, o = 1 - t, od = this.dir(t), B = this.ball, S = this.stats[t], h = B.holder; this.phase = 'dead'; this.phaseT = 0; this.deadT = 2.3; this.spent = 0; this.playClock = 40; let y = (z - this.los) * od, res = { why, off: t, yds: 0, text: '', z, down: this.down, kind: this.kind }; const nm = a => a ? a.who.last : ''; this.nx = null;
       const td = (tm, txt, a) => { this.addScore(tm, 6); res.td = tm; res.text = txt; res.big = 'TOUCHDOWN'; if (a) a.celebrate = true; this.deadT = 4.2; this.running = false; this.nx = () => this.toPat(tm); };
       const safety = tm => { this.addScore(tm, 2); res.big = 'SAFETY'; res.text = 'Safety'; res.sfty = tm; this.running = false; this.deadT = 3.4; this.nx = () => { if (this.q > 4 && this.score[tm] > this.score[1 - tm]) return this.gameOver(); if (!this.endIf(1)) this.beginKickoff(1 - tm, true); }; };
@@ -1712,14 +1685,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     }
     finish(res) { if (this.play && this.play.fake && res.text) res.text = `Fake ${this.play.fake === 'punt' ? 'punt' : 'field goal'}! ${res.text}`; if (this.graded) this.graded(res); this.result = res; this.lastPlay = res; this.log.push({ q: this.q, c: this.clock, text: res.text, off: res.off, k: res.kind, n: this.play && (this.kind === 'pass' || this.kind === 'run') && !this.pat ? this.play.name : '', y: res.yds, td: res.td, s: [...this.score] }); for (const a of this.agents) if (a.eng) this.release(a); for (const a of this.agents) if (!a.down && ['fall', 'tackle', 'dive', 'throw', 'catch', 'kick', 'kneel', 'leap', 'slide'].indexOf(a.anim) < 0) a.set('idle'); res.flag = this.fouls.length > 0; if (res.flag) this.deadT = min(this.deadT, 2.2); this.emit('end', { res }); }
     addScore(t, n) { this.score[t] += n; this.linescore[t][min(4, this.q - 1)] += n; this.emit('score', { team: t, n }); }
-    toPat(t) { const stolen = this.off !== t && this.kind !== 'kickoff'; if (this.off !== t) { this.off = t; } if (this.q > 4 && stolen && this.score[t] > this.score[1 - t]) return this.gameOver(); /* a defensive touchdown ends overtime */ if (this.q >= 4 && this.clock <= 0 && this.score[t] > this.score[1 - t] || this.q > 4 && this.otOver()) return this.gameOver(); this.pat = true; this.down = 1; this.running = false; if (this.isHuman(t)) { this.phase = 'patchoice'; this.emit('patchoice'); } else { const df = this.score[t] - this.score[1 - t]; this.patPick(this.q >= 4 && [-2, 1, 5, -5, -10].includes(df) || random() < .04); } }
+    toPat(t) { const stolen = this.off !== t && this.kind !== 'kickoff'; if (this.off !== t) { this.off = t; } if (this.q > 4 && stolen && this.score[t] > this.score[1 - t]) return this.gameOver(); /* a defensive touchdown ends overtime */ if (this.q >= 4 && this.clock <= 0 && this.score[t] > this.score[1 - t] || this.q > 4 && this.otOver()) return this.gameOver(); this.pat = true; this.down = 1; this.running = false; if (this.isHuman(t)) { this.phase = 'patchoice'; this.emit('patchoice'); } else { this.patPick(this.goForTwo(t)); } }
     patPick(two) { const d = this.dir(this.off); this.patTwo = two; this.los = d * (two ? 48 : 35); this.fd = 50 * d; if (two) this.toCall(); else { this.calls = [null, null]; this.setupKick('fg'); } }
     afterPat(t) { this.pat = false; this.patTwo = false; this.kickOr(t); }
     kickOr(t) { if (this.q > 4 && this.otOver()) return this.gameOver(); if (this.endIf()) return; this.beginKickoff(t); }
     change(t, z) { if (this.q > 4 && this.otOver()) return this.gameOver(); if (this.endIf(() => this.startDrive(t, clamp(z, -49, 49)), t)) return; this.startDrive(t, clamp(z, -49, 49)); }
     otOver() { return this.score[0] !== this.score[1] && this.otD && this.drives[0] - this.otD[0] > 0 && this.drives[1] - this.otD[1] > 0; }
     next() { if (this.fouls.length && this.flagStart) return this.flagStart(); this.advance(); }
-    advance() { const f = this.nx; this.nx = null; for (const a of this.agents) a.hurtNow = false; this.kicked = false; this.onside = null; this.squib = false; if (!f) this.toCall(); else { f(); if (this.clock <= 0 && this.phase === 'playcall' && !this.pat) this.endQuarter(); } this.warn2(this.running && this.phase === 'playcall' && !this.pat ? max(0, (this.rushed ? 3 : this.o.runoff) - this.spent) : 0); }
+    advance() { const f = this.nx; this.nx = null; for (const a of this.agents) a.hurtNow = false; this.kicked = false; this.onside = null; this.squib = false; if (!f) this.toCall(); else { f(); if (this.clock <= 0 && this.phase === 'playcall' && !this.pat) this.endQuarter(); } this.warn2(this.running && this.phase === 'playcall' && !this.pat ? max(0, this.pace(this.rushed) - this.spent) : 0); }
     // two-minute warning in the 2nd and 4th quarters. A play that is under way finishes first; between plays the clock stops right at 2:00
     warn2(ahead = 0) { if (this.q !== 2 && this.q !== 4 || this.o.qlen <= 120 || this.o.two === 'off' || this.warned === this.q || this.clock <= 0 || this.clock - ahead > 120 || ['half', 'over', 'live'].includes(this.phase)) return false; this.warned = this.q; this.clock = min(this.clock, 120); this.running = false; this.playClock = max(this.playClock, 30); this.emit('twomin'); return true; }
     endIf(cont) { if (this.clock > 0) return false; if (this.q % 2 === 1 && (this.q < 4 || !this.o.ties) && cont) { return false; } this.endQuarter(cont); return true; }
@@ -1738,7 +1711,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   }
   G.Game = Game; G.OROLES = OROLES; G.RECV = RECV; G.W = W; G.angd = angd; G.clamp = clamp; G.lerp = lerp;
 })(globalThis.GR = globalThis.GR || {});
-if (typeof module !== 'undefined' && typeof require === 'function') { require('./flags.js'); require('./tricks.js'); require('./scout.js'); } // the page loads it with its own tag
+if (typeof module !== 'undefined' && typeof require === 'function') { require('./flags.js'); require('./tricks.js'); require('./returns.js'); require('./sack.js'); require('./coach.js'); require('./scout.js'); } // the page loads it with its own tag
 </script>
 <script>// Penalties: spotting fouls, the referee's judgement, accept or decline, and walking off the yards.
 // Clear fouls are always called. Judgement calls depend on the setting. Part of the engine: no graphics in here.
@@ -1983,13 +1956,204 @@ if (typeof module !== 'undefined' && typeof require === 'function') { require('.
   P.showFake = function () { this.shown = true; const k = this.play.fake, me = this.isHuman(1 - this.off); this.emit('fake', { k }); if (me && !this.solo) this.become(this.nearest(this.ball, 1 - this.off, a => !a.eng && a !== this.ret) || this.nearest(this.ball, 1 - this.off)); };
 })(globalThis.GR = globalThis.GR || {});
 </script>
+<script>// The return team. On a punt two men ride the gunners from the snap, the rush turns and runs once the ball is away, and everybody picks up one
+// tackler, gets between him and the lane, and squares him up. Part of the engine: no graphics in here.
+(function (G) {
+  const { abs, hypot, min, max } = Math, P = G.Game.prototype, clamp = G.clamp, W = G.W, dist = (a, b) => hypot(a.x - b.x, a.z - b.z); let random = Math.random; const dice0 = G.dice; G.dice = f => { random = f || Math.random; dice0(f); };
+  G.RT = [.5, .22, .9, 1.1, .4]; // how long gunners and others are blocked, when the rush turns back, gunner speed, how surely the cover team tackles
+  const punter = a => a.slot === 'P' || a.slot === 'K';
+  // one man each, the most dangerous tackler first. A blocker who would have to chase his man from behind is a poor choice
+  P.matchUp = function (R) {
+    const B = this.D.filter(b => b !== this.ret && b !== this.ball.holder && !b.down && !b.eng && b !== this.ctrl), C = this.O.filter(o => !punter(o) && !o.down && !o.eng).map(o => ({ o, t: dist(o, R) })).sort((p, q) => p.t - q.t), left = new Set(B); for (const b of B) b.mk0 = b.mk, b.mk = null;
+    for (const { o, t } of C) { let best = null, bc = 26; for (const b of left) { const late = dist(b, R) - t, c = dist(b, o) + max(0, late) * 1.6 - (b.mk0 === o ? 3.5 : 0) - (b.jam === o ? 5 : 0) + (b.immune === o && o.shed > 0 ? 4 : 0); if (c < bc) { bc = c; best = b; } } if (best) { best.mk = o; left.delete(best); } }
+  };
+  // a: a blocker, car: the man with the ball, once somebody has it
+  P.kickReturnBlock = function (a, dt) {
+    if (a === this.ret && !(this.ball.holder && this.ball.holder.team === a.team)) return this.kicked || this.kind === 'kickoff' ? this.fieldKick(a, dt) : this.steer(a, a.home.x, a.home.z, .4, dt, 1); a.set('run');
+    const d = this.dir(this.off), car = this.ball.state === 'held' && this.ball.holder.team === a.team ? this.ball.holder : null, L = car || this.land;
+    if (!this.kicked) { // the ball hasn't been kicked: on a punt the two outside men get in the gunners' way
+      if (this.kind === 'kickoff' || !this.punting()) { a.blk = false; return this.steer(a, a.x, a.z, .3, dt, 1); } if (a.jam === undefined || a.jam && a.jam.down) { const g = this.O.filter(o => o.as && o.as.rel === 0).sort((p, q) => dist(p, a) - dist(q, a))[0]; a.jam = g && dist(g, a) < 6 ? g : null; }
+      const g = a.jam; if (!g) return this.steer(a, a.home.x, a.home.z, .4, dt, 1); a.blk = true; a.lookAt = g; return this.steer(a, g.x + g.vx * .2 - Math.sign(g.x) * .25, g.z + g.vz * .25 + d * (dist(a, g) > 2 ? 1.2 : .6), .96, dt, 1);
+    }
+    if (!L) return this.steer(a, a.x, a.z, .3, dt, 1);
+    if (a.turn === undefined) a.turn = a.as && a.as.t === 'rush' ? G.RT[2] + random() * .6 : 0; if (this.kind === 'punt' && this.pt - this.ks.at < a.turn) { a.blk = false; return this.steer(a, a.x, a.z - d * 3, .6, dt); } // his rush carries him on for a step or two
+    if (!(this.mkT > this.pt)) { this.mkT = this.pt + (car ? .3 : .45); this.matchUp(L); }
+    const s = (this.st && this.st.side || 0) * d, lane = { x: clamp(L.x + s * (car ? 3 : 8), -W + 3, W - 3), z: L.z - d * (car ? 5 : 7) }, o = a.mk; // the lane: out to the side they called, then up the field
+    if (!o || o.down) { a.blk = !!car; const n = this.D.indexOf(a) % 3 - 1; return this.steer(a, lane.x + n * 3.5, L.z - d * (car ? 7 : 11), car ? .92 : .97, dt, !car); }
+    const gap = dist(a, o), ahead = dist(o, L) - dist(a, L), l = dist(o, lane) || 1, ux = (lane.x - o.x) / l, uz = (lane.z - o.z) / l;
+    if (ahead > -.2) { // between his man and the ball: square up, don't run past him
+      const t = clamp(gap / (a.max + 4), 0, .7); let x = o.x + o.vx * t + ux * .5, z = o.z + o.vz * t + uz * .5; const far = car ? 15 : 13, up = (L.z - z) * d; if (up > far) { z = L.z - d * far; x = a.x + clamp(x - a.x, -6, 6); } a.blk = true; if (gap < 9) a.lookAt = o; return this.steer(a, x, z, gap > 3.5 ? 1 : .85, dt, up > far);
+    }
+    a.blk = ahead > -1 && gap < 1.4; this.steer(a, o.x + o.vx * .5 + ux * 3, o.z + o.vz * .5 + uz * 3, 1, dt); // beaten to the spot: get back in front of him
+  };
+  P.punting = function () { return this.kind === 'punt' && !this.play.fake; };
+  // how long a return block lasts and which way it goes. Out in space it is one good shove, not a wrestling match
+  P.holdT = function (b, o, e, hb) { b.push = clamp(.35 + e * .7 + (random() - .5) * 1.1, -.5, 1.3); return max(.4, (b.jam === o && !this.kicked ? G.RT[0] : G.RT[1]) * (1 + e * .5 + hb) * (.5 + random())); };
+})(globalThis.GR = globalThis.GR || {});
+</script>
+<script>// Hits on the quarterback. He is wrapped up, driven back and taken to the ground before the whistle. The ball can come out, above all when his arm is moving.
+// Part of the engine: no graphics in here.
+(function (G) {
+  const { hypot, min, max } = Math, P = G.Game.prototype, clamp = G.clamp, dist = (a, b) => hypot(a.x - b.x, a.z - b.z); let random = Math.random; const dice0 = G.dice; G.dice = f => { random = f || Math.random; dice0(f); };
+  P.sackSpot = function (c) { return c.slot === 'QB' && c.team === this.off && !this.thrown && !this.fr && !this.intd && !this.kicked && (c.z - this.los) * this.dir(this.off) < 0 && this.play.type === 'pass'; };
+  P.sackHit = function (c, o, dv) {
+    const w = this.wind && this.wind.q === c ? this.wind : null, l = hypot(o.vx, o.vz), away = dist(c, o) || 1, dx = l > 1.5 ? o.vx / l : (c.x - o.x) / away, dz = l > 1.5 ? o.vz / l : (c.z - o.z) / away, blind = Math.sin(c.face) * (o.x - c.x) + Math.cos(c.face) * (o.z - c.z) < .15 * away, grip = clamp(1 + (80 - this.val(c, 'car')) * .02, .6, 1.7) * this.fx.fum; this.hitZ = c.z;
+    if (w) { // caught in the act of throwing
+      const u = w.t / G.WIND, r = random(); this.wind = null;
+      if (u > .5) { if (r < .42) return this.flutter(c, o, w.r); if (r < .42 + .13 * grip) return this.strip(c, o); if (r < .78) { this.hurry = 2.6; this.wound = true; w.go(); this.wound = false; this.hurry = 0; if (this.thrown) this.knock(c, o); return; } }
+      else if (r < .34 * grip) return this.strip(c, o);
+    } else if (random() < (blind ? .065 : .03) * grip * (o === this.ctrl && dv ? 1.6 : 1)) return this.strip(c, o);
+    // a full-speed shot takes him straight off his feet. Otherwise he is held up and driven back first
+    if (dv || o.sp > 6.6 && blind) return this.tackled(c, o, true);
+    const v = clamp(.9 + o.sp * o.mass * .52, 1.6, 4.4), d = .22 + random() * .22; c.sk = { o, t: 0, d, v, x: dx, z: dz }; c.juke = 0; c.tuck = c.sprint = false; c.tp = null; c.stm = 0; c.set('stumble', 1); o.grip = c; o.set('bull', 1); o.dive = 0; this.emit('hit', { v: .85 }); this.emit('wrapped', { a: c, by: o });
+  };
+  P.sacking = function (c, dt, I) {
+    const k = c.sk, o = k.o; k.t += dt; const v = k.v * (1 - .45 * k.t / k.d); c.vx += (k.x * v - c.vx) * min(1, dt * 14); c.vz += (k.z * v - c.vz) * min(1, dt * 14); c.x += c.vx * dt; c.z += c.vz * dt; if (c.anim !== 'stumble') c.set('stumble'); o.x += (c.x - k.x * .74 - o.x) * min(1, dt * 12); o.z += (c.z - k.z * .74 - o.z) * min(1, dt * 12); o.vx = c.vx; o.vz = c.vz; o.face += G.angd(o.face, Math.atan2(k.x, k.z)) * min(1, dt * 14); if (o.anim !== 'bull') o.set('bull');
+    // one man alone can be thrown off, if the quarterback fights it at once
+    if (c === this.ctrl && !k.fought && (I.juke || I.spin || I.stiff) && k.t < .3) { k.fought = true; if (random() < clamp(.24 + (this.val(c, 'str') + this.val(c, 'agi') - this.val(o, 'tak') * 2) / 160 + [.1, 0, -.06][this.o.diff], .06, .5)) { c.sk = o.grip = null; o.set('dive', 1); o.down = true; o.stun = 1.3; c.cool = .35; c.set('run'); this.emit('broken', { a: c }); return; } }
+    const q = this.agents.find(q => q.team === o.team && q !== o && !q.down && !q.eng && !(q.stun > 0) && dist(q, c) < 1.12); if (q) { q.wrap = c; q.set('tackle', 1); q.down = true; q.stun = 2.6; c.vx += q.vx * .3; c.vz += q.vz * .3; this.emit('hit', { v: .9 }); }
+    if (k.t >= k.d || q) { c.sk = o.grip = null; o.vx = k.x * k.v * 1.25; o.vz = k.z * k.v * 1.25; this.tackled(c, o, false); }
+  };
+  // he is on the ground with the ball: a beat for the hit to finish, then the whistle
+  P.sackDown = function (dt) { const s = this.skd; s.t += dt; if (s.t >= .5) { this.skd = null; this.endPlay('sack', s.z); } };
+  P.strip = function (c, o) { this.strips = true; this.tackled(c, o, true); this.strips = false; };
+  // ball on the ground behind the line: the big men let go of each other and dive for it. The rush is facing it, the blockers have to turn around
+  P.looseRush = function () { const B = this.ball; for (const a of this.O) if (a.eng && dist(a, B) < 7) { this.release(a); a.stun = max(a.stun, .28 + random() * .3); a.cool = .5; } };
+  // trying to get rid of it with a man already on him. One try
+  P.hitThrow = function (q, r) { const k = q.sk; if (k.tried || k.t > .26) return false; k.tried = true; const x = random(), o = k.o; if (x > .62) return false; q.sk = o.grip = null; if (x < .4) this.flutter(q, o, r); else this.strip(q, o); return true; };
+  // hit with the arm coming forward: a wobbling ball that goes nowhere, and anybody can have it
+  P.flutter = function (q, o, r) {
+    const B = this.ball, a = Math.atan2((r ? r.x : q.x) - q.x, (r ? r.z : q.z + this.dir(this.off) * 9) - q.z) + (random() - .5) * .9, d = 3.5 + random() * 7; this.thrown = true; this.passer = q; this.wind = null; Object.assign(B, { state: 'air', holder: null, target: null, away: true, flut: true, sx: q.x, sy: 2, sz: q.z, tx: q.x + Math.sin(a) * d, tz: q.z + Math.cos(a) * d, ty: .2, T: .75 + random() * .3, ft: 0, kind: 'touch', tried: new Set() });
+    this.stats[this.off].att++; this.pst(q).att++; this.emit('throw', { hit: true }); this.knock(q, o); q.rel = this.pt;
+  };
+})(globalThis.GR = globalThis.GR || {});
+</script>
+<script>// The computer as a head coach: what each choice is worth, fourth downs, two-point tries, onside kicks, the clock, timeouts, tempo, and changing the play at the line.
+// Part of the engine: no graphics in here.
+(function (G) {
+  const { min, max, abs, floor, round, ceil, exp, sign, hypot } = Math, P = G.Game.prototype, clamp = G.clamp, lerp = G.lerp; let random = Math.random; const dice0 = G.dice; G.dice = f => { random = f || Math.random; dice0(f); };
+  // ---------- what a game situation is worth ----------
+  // How drives end, by yards from the end zone (every ten), counted over this game's own drives. Conversion odds by yards to go: this game's third downs blended with pro fourth downs
+  const TD = [.8, .62, .52, .38, .33, .25, .22, .21, .18, .15, .13], FG = [.17, .3, .32, .32, .24, .18, .11, .1, .08, .07, .06], CONV = [.78, .71, .61, .53, .47, .44, .4, .36, .33, .29, .27, .24, .22, .2, .17, .15];
+  const conv = (tg, y) => { const t = clamp(tg, 0, 15), i = floor(t), c = i > 14 ? CONV[15] * exp(-(tg - 15) / 9) : lerp(CONV[i], CONV[i + 1], t - i); return c * (y <= tg + .5 ? .88 : 1); };
+  const memo = new Map(), done = d => d > 0 ? 1 : d < 0 ? 0 : .5, B = 8;
+  // the chance of winning for a team with a first down: d points ahead, s clock seconds left, y yards from scoring. Possession by possession to the end of the game
+  function V(d, s, y) {
+    const S = round(s / B); if (S < 1) return done(d); if (d > 38) return 1; if (d < -38) return 0; const Y = clamp(round(y / 10), 0, 10), k = (d + 40) * 20000 + S * 11 + Y, m = memo.get(k); if (m !== undefined) return m; const u = S * B, yy = max(3, Y * 10);
+    let td = TD[Y] * clamp(u / (7 + yy * .27), 0, 1), fg = FG[Y] * clamp(u / (4 + max(0, yy - 36) * .35), 0, 1); if (d < -3 && u < 75) { td += fg * .45; fg *= .1; } else if (d < 0 && u < 75) td += .04; if (d > 0 && u < 45) { td *= .5; fg *= .7; } if (d < 0 && u < 120) { const q = clamp((yy - 30) / 30, 0, 1); td *= 1 + .25 * q; fg *= 1 + .35 * q; } /* a hurried team with a long way to go does better than its average drive */
+    const go = d < 0 && u < 120, r = 1 - td - fg, uT = u - min(u - 2, go ? 28 : 46), uN = u - (d > 0 ? 48 : go ? 22 : 40), E = (e, v, q) => .5 * V(e, min(u - B, v + B), q) + .5 * V(e, v - B, q), w = k => 1 - E(-(d + k), uT, 72); // drives don't all take the same time
+    const v = td * max(.95 * w(7) + .05 * w(6), .48 * w(8) + .52 * w(6)) + fg * w(3) + r * (1 - E(-d, uN, clamp(150 - yy, 50, 85))); memo.set(k, v); return v;
+  }
+  // the same, smooth in time and field position
+  const W = G.winOdds = (d, s, y) => { s = min(s, 960); const a = floor(s / B), f = s / B - a, q = clamp(y, 1, 99) / 10, b = floor(q), g = q - b, at = (i, j) => i <= 0 ? done(d) : V(d, i * B, j * 10); return lerp(lerp(at(a, b), at(a, b + 1), g), lerp(at(a + 1, b), at(a + 1, b + 1), g), f); };
+  // seconds left. Timeouts and the two-minute warning are time for whoever is behind
+  P.timeLeft = function () { return this.q > 4 ? min(this.clock, 110) : (4 - this.q) * this.o.qlen + this.clock; };
+  P.realTime = function () { const s = this.timeLeft(), b = this.score[0] < this.score[1] ? 0 : this.score[1] < this.score[0] ? 1 : -1; if (b < 0 || s > 200 || this.q < 4) return s; return s + 9 * this.to[b] + (this.o.qlen > 120 && this.o.two !== 'off' && this.warned !== 4 && this.clock > 120 ? 6 : 0); };
+  // some coaches trust the numbers more than others. A coach who is behind them wants a clear edge before he gambles
+  const nerve = id => { let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 997; return (h / 997 - .5) * .014; };
+  P.gutsOf = function (t) { return [.024, .01, .003][this.o.diff] + nerve(this.info[t].id); };
+  P.fgOdds = function (t, y) { const d = y + 17, r = this.fgRange(t, .94), k = this.info[t].roster && this.info[t].roster.K, a = k && k.r ? ((k.r.kac || k.ovr || 80) - 80) * .002 : 0; return clamp(.96 - max(0, d - 28) * .0065 + a, .2, .99) / (1 + exp((d - r + .5) / 1)); };
+  // ---------- fourth down ----------
+  P.fourth = function () {
+    const t = this.off, y = this.ytg(this.los), tg = (this.fd - this.los) * this.dir(t), d = this.score[t] - this.score[1 - t], s = this.realTime() - 5, opp = (e, q) => 1 - W(-(d + e), s, q), pc = conv(tg, y), pf = this.fgOdds(t, y);
+    const go = pc * (y - tg < 1 ? .95 * opp(7, 72) + .05 * opp(6, 72) : W(d, s, max(1, y - tg - 2))) + (1 - pc) * opp(0, clamp(100 - y, 1, 99)), fg = pf < .15 ? 0 : pf * opp(3, 72) + (1 - pf) * opp(0, clamp(93 - y, 1, 80)), pt = y < 34 ? 0 : opp(0, 100 - max(y < 55 ? 14 : 11, y - 41));
+    const guts = this.gutsOf(t), k = fg >= pt ? 'fg' : 'punt', kick = max(fg, pt); return { go, fg, punt: pt, pc, pf, guts, pick: go > kick + guts * (kick < .03 ? .1 : 1) || d < 0 && s < 150 && max(go, kick) < .012 && this.q >= 4 ? 'go' : k };
+  };
+  // ---------- after a touchdown: kick, or go for two ----------
+  P.goForTwo = function (t) { const d = this.score[t] - this.score[1 - t], s = this.realTime(); if (this.q < 3) return random() < .02; const w = k => 1 - W(-(d + k), s, 72), one = .95 * w(1) + .05 * w(0), two = .48 * w(2) + .52 * w(0); return two > one + [.012, .005, .002][this.o.diff]; };
+  // ---------- kickoffs ----------
+  P.kickoffPlan = function (kt) {
+    const d = this.score[kt] - this.score[1 - kt], s = this.realTime(); if ((this.q === 2 || this.q === 4 && d > 0) && this.clock < 7) return 'squib'; if (this.q >= 4 && d < 0 && !this.freeKick) { const deep = 1 - W(-d, s - 5, 72), on = .13 * W(d, s - 3, 53) + .87 * (1 - W(-d, s - 3, 45)); if (on > deep + .0015 || deep < .004 && s < 70) return 'onside'; } return random() < .1 ? 'sky' : 'deep';
+  };
+  // ---------- how the clock should be played ----------
+  // hurry: behind and running out of time, or a drive before the half. bleed: ahead, shorten the game. milk: a field goal is enough and the kicker can reach, so nobody else gets the ball
+  P.clockMode = function () {
+    if (this.pat || this.q === 1 || this.q === 3 || this.q === 2 && this.clock > 55) return ''; const t = this.off, d = this.score[t] - this.score[1 - t], c = this.clock, y = this.ytg(this.phase === 'dead' && this.result && this.result.to && this.result.to.t === t ? this.result.to.z : this.los), near = c < 50 && d >= (this.q === 2 ? -99 : -3) && y + 17 <= this.fgRange(t, .86), ot = this.q > 4;
+    if (this.q === 4 || ot) { if (d <= 0 && d >= -2 && near && c < 48) return 'milk'; if (d === -3 && near && c < 13) return 'milk'; if (d < 0) return c < ceil(-d / 8) * 68 ? 'hurry' : ''; if (d === 0) return c < 42 || ot && this.o.ties && c < 80 ? 'hurry' : ''; return c < 125 + (d > 8 ? 60 : 0) ? 'bleed' : ''; }
+    if (this.q === 2 && c < 55) { if (near && c < 13) return 'milk'; if (y > 84 && c < 40 || y > 60 && c < 9 || y - 35 > c * 2.2 + this.to[t] * 8) return 'half'; return 'hurry'; } return '';
+  };
+  P.hurried = function () { return !this.isHuman(this.off) && this.clockMode() === 'hurry'; };
+  // clock used getting to the next snap
+  P.pace = function (rushed) { if (this.isHuman(this.off)) { const last2 = (this.q === 2 || this.q === 4) && this.clock < 45 || this.q > 4 && this.o.ties && this.clock < 80; return rushed ? 3 : last2 ? 4 : this.o.runoff; } const m = this.clockMode(), k = this.play && this.play.type === 'fg'; if (m === 'milk') return k ? max(0, this.clock - 4) : 13; return m === 'hurry' ? 0 : m === 'bleed' ? 14 : m === 'half' ? 13 : this.o.runoff; };
+  // take a knee when the other side can't stop the clock often enough
+  P.canKneel = function () { const o = 1 - this.off, d = this.score[this.off] - this.score[o]; if (this.q === 2 && this.clockMode() === 'half') return this.clock < 13; if (this.q !== 4 || d <= 0) return false; let c = this.clock, to = this.to[o]; const warn = this.o.qlen > 120 && this.o.two !== 'off' && this.warned !== 4 && c > 120; if (warn) return false; for (let n = this.down; n <= 4; n++) { c -= 1.5; if (n === 4) break; if (to > 0) to--; else c -= 12; } return c <= 0; };
+  // ---------- timeouts ----------
+  // On defense a timeout saves everything the leader would have burned, so that is where they go first. On offense a hurry-up costs little, so they are kept until the clock is nearly gone
+  P.cpuTime = function () {
+    if (!this.running || this.phaseT < .9 && this.phase === 'dead' || this.clock <= 1 || this.pat) return; const o = this.off, r = this.result, to = r && r.to, dn = this.phase === 'dead' ? to && to.t === o ? to.down : 0 : this.down, y = this.ytg(this.phase === 'dead' && to ? to.z : this.los), c = this.clock;
+    for (const t of [o, 1 - o]) {
+      if (this.isHuman(t) || this.to[t] < 1) continue; const d = this.score[t] - this.score[1 - t]; let use = false;
+      if (t === o) { const m = this.clockMode(); if (m === 'milk') use = c <= 4.5 && c > 1; else if (m === 'hurry') use = this.q === 2 ? c < 24 && y < 62 || c < 40 && y < 45 && this.to[t] > 1 : c < 26 || c < 45 && this.to[t] > 1 && y > 45 && d < 0 && r && r.yds > 9; }
+      else if (dn) { const soon = this.o.qlen > 120 && this.o.two !== 'off' && this.warned !== 4 && c > 120 && c < 131; // the two-minute warning is about to stop it for nothing
+        if (this.q === 4) use = !soon && (d < 0 && d >= -16 && c < 105 && c > 5 || d === 0 && y < 45 && c < 60 && c > 9); else if (this.q === 2) use = dn >= 3 && c > 14 && c < 62 && y > 52 && (r && r.yds < 5) && this.clockMode2(t); }
+      if (use) { this.timeout(t); return; }
+    }
+  };
+  P.clockMode2 = function (t) { return this.to[t] > 0 && (this.fd - this.los) * this.dir(this.off) > 0; };
+  // ---------- choosing a play ----------
+  P.cpuOff = function () {
+    const y = this.ytg(this.los), dn = this.down, tg = (this.fd - this.los) * this.dir(this.off), t = this.off, diff = this.score[t] - this.score[1 - t], R = this.info[t].r, bk = this.bookOf(t, 'off'), c = this.clock, m = this.clockMode(), s = this.realTime(), q4 = this.q >= 4;
+    const get = id => ({ play: G.byId(G.OFF, id), flip: random() < .5 }), tight = y <= 6, call = (w, ok) => this.pickCall(bk, w, p => (p.form !== 'goal' || tight || tg <= 1.5) && (p.style !== 'sneak' || tg <= 1.2) && (!ok || ok(p))) || get('slants');
+    const push = p => ['inside', 'power', 'sneak'].includes(p.style) && abs(p.hole) < 5, power = () => call({ run: 1, qb: .25 }, p => push(p) || p.style === 'qbrun');
+    if (this.pat) return this.patTwo ? call({ quick: 2, goal: 3, run: 1.4, qb: .4 }, p => p.type === 'pass' || push(p) || p.style === 'qbrun') : get('fg');
+    if (this.canKneel() && (dn < 4 || c < 4)) return get('kneel');
+    const pf = this.fgOdds(t, y), dying = c < 7 && (this.q === 2 || q4);
+    // the last play of a half
+    if (dying && (this.q === 2 || diff <= 0)) { if (pf > .22 && (this.q === 2 || diff >= -3)) return get('fg'); if (y > 38 && y < 75) return get('hail'); if (this.q === 2 && y >= 75) return get('kneel'); }
+    if (m === 'milk') { if (c <= (this.running ? 17 : 6) || dn === 4) return get('fg'); if (pf > .5) return call({ run: 1 }, p => push(p)); }
+    if (dn === 4) {
+      const f = this.fourth(); this.said4 = f; if (this.q === 2 && c < 16 && pf > .3) return get('fg');
+      if (f.pick !== 'go') return this.maybeFake(f.pick, y, tg, diff) || get(f.pick);
+      if (diff < 0 && q4 && c < 9 && tg > 18) return get('hail'); if (!this.isHuman(t)) this.emit('goforit', { team: t, tg: round(tg) }); if (tg <= 1.5) return random() < .62 ? power() : call({ quick: 2, pa: .5 }); if (tg <= 5) return y <= 9 ? call({ quick: 2, goal: 2, medium: .7 }) : call({ quick: 2.6, medium: 1.6 }); return call({ medium: 4, deep: tg > 12 ? 1.6 : .4, quick: tg < 8 ? 1 : 0 });
+    }
+    // kill the clock at the line rather than lose it in a huddle
+    if (m === 'hurry' && this.running && c < 24 && c > 3 && this.to[t] < 1 && dn <= 2 && this.result && this.result.again && this.result.yds > 0) return get('spike');
+    const hurry = m === 'hurry', big = diff < -8 && q4 && c < 150, four = dn === 3 && y < 60 && tg > 1.5 && conv(max(.5, tg - 4), y - 4) > .5 && diff < 0 && s < 200;
+    let pr = dn === 1 ? .5 : dn === 2 ? (tg > 7 ? .64 : tg > 3 ? .52 : .36) : (tg > 4 ? .9 : tg > 2 ? .7 : .4); if (four && tg < 7) pr -= .15;
+    pr += (R.po - R.ro) * .008 - ((bk.w.run || 1) - 1) * .25; if (hurry) pr += c < 40 || big ? .45 : .34; else pr -= (1 - this.fx.see) * .14 + this.fx.hands;
+    if (diff < -8 && this.q >= 3 && !hurry) pr += .12; if (diff > 16 && this.q >= 3) pr -= .12; if (m === 'half') return call({ run: 1 }, p => p.style !== 'draw');
+    if (m === 'bleed') { pr -= dn === 3 && tg > 3 ? .22 : c < 70 ? .45 : .32; if (random() > pr || dn < 3 && c < 60) return call({ run: 1, qb: .08 }, p => p.style !== 'toss' || c > 70); return call({ quick: 4, medium: dn === 3 ? 2 : .8, screen: .6 }); }
+    if (y <= 4 && random() > pr * .8) return call({ run: 1, qb: .15 }, p => push(p) || p.style === 'qbrun');
+    if (random() > pr) return tg <= 1.2 ? call({ run: 1, qb: .1 }, p => push(p) || p.style === 'qbrun') : call({ run: 1, qb: .11, rpo: .07, trick: .03 }, p => p.style !== 'draw' || dn > 1 && tg > 5);
+    if (y <= 9) return call({ quick: 2, goal: 2, medium: .6 });
+    // two scores down, or no time: attack down the field. Otherwise a hurry-up is quick, on time, and toward the sideline
+    if (hurry) return big || c < 26 && y > 45 ? call({ medium: 4, deep: 3.4, quick: tg < 6 ? 1.2 : .3 }) : call({ medium: 4, quick: 2.2, deep: c < 45 ? 1.7 : 1.3, screen: c > 45 ? .4 : 0 });
+    if (tg > 13) return call({ medium: 4, deep: 2.4, screen: .8 }); if (tg <= 4) return call({ quick: 4, medium: 1.6, pa: dn < 3 ? .7 : 0, deep: dn === 2 && tg < 3 ? 1 : 0 });
+    return call({ quick: 3, medium: 4, deep: (dn < 3 ? 2 : 2.1) * (diff < -8 && this.q >= 3 ? 1.4 : 1), screen: .8, pa: dn < 3 ? 2.7 : 0 });
+  };
+  // form: the group the offence sent out, when the defence has seen it
+  P.cpuDef = function (form) {
+    const o = this.off, t = 1 - o, y = this.ytg(this.los), tg = (this.fd - this.los) * this.dir(o), dn = this.down, bk = this.bookOf(t, 'def'), f = G.FORMS[form], c = this.clock, d = this.score[t] - this.score[o], q4 = this.q >= 4, half = this.q === 2 || q4; this.read = 0; const W0 = bk.w;
+    const soft = half && c < 12 && y > 35 && !(q4 && d < 0); if (soft && !this.pat) return { play: bk.plays.find(p => p.call === 'prev'), auto: 1 };
+    const short = this.pat || y <= 4 || tg <= 1.5 && dn >= 3, long = dn === 3 && tg > 7 || dn === 2 && tg > 12, need = f ? form === 'goal' ? 4 : f.fb ? 2.4 : f.big ? 2 : f.grp === 'Shotgun' && abs(f.p.RB[1]) < 3 ? .3 : 1.2 : short ? 3.5 : long ? .5 : 1.5;
+    const cat = short ? { run: 3, man: 1.2, blitz: 1, zone: .3 } : long ? { zone: 2.6, man: 1.2, blitz: 1.6 } : tg < 5 || dn === 1 ? { zone: 4, man: 1.2, blitz: 1.1, run: .9 } : { zone: 3.4, man: 1.3, blitz: 1.4, run: .25 }; let want = need + (short ? 1 : long ? -.6 : 0), sit = null;
+    if (!this.pat && q4) {
+      const need1 = ceil(max(1, -d) / 8) * 68; if (d < 0 && c < need1 + 30 && y > 12) { cat.run = (cat.run || .25) * 3.2; cat.blitz *= 1.7; cat.man *= 1.4; want += .6; sit = p => p.cov === 6 || p.call === 'd8' ? .1 : 1; } // they want the clock to run: crowd the line and get the ball back
+      else if (d > 0 && c < ceil(d / 8) * 68) { const field = d > 3 || y > 48; if (field) { cat.run = (cat.run || 0) * .3; cat.zone *= 1.6; cat.blitz *= c < 45 || d > 8 ? .45 : .8; want -= .5; sit = p => p.cov === 0 ? .15 : [2, 4, 5, 7].includes(p.cov) ? 1.8 : 1; } } // protecting a lead: keep it in front, make them use the clock
+      else if (d <= 0 && d >= -3 && y < 50 && y > 30 && c < 40) { cat.blitz *= 1.3; cat.man *= 1.4; } }
+    const L = bk.plays.filter(p => cat[p.cat] && p.call !== 'prev' && (p.call !== 'd8' || long)), cnt = {}, smart = this.studyD ? this.studyD(form, cat) : null, fit = p => exp(-abs(G.FRONTS[p.front].heavy - want) * 1.5); for (const p of L) cnt[p.cat] = (cnt[p.cat] || 0) + fit(p);
+    let n = 0; const w = L.map(p => { const v = cat[p.cat] * (W0[p.cat] || 1) * fit(p) / cnt[p.cat] * (p.cov === 0 && !short ? .4 : 1) * (sit ? sit(p) : 1) * (smart ? smart(p) : 1); n += v; return v; }); let r = random() * n, i = 0; while (i < L.length - 1 && (r -= w[i]) > 0) i++; return { play: L[i], auto: 1 };
+  };
+  // ---------- at the line ----------
+  // the computer's quarterback looks at how you lined up, and gets out of a bad play. He only knows what he can see
+  P.lineCheck = function () {
+    this.checked = true; const p = this.play, t = this.off; if (this.pat || p.fake || !['run', 'pass'].includes(p.type) || p.hail || this.down === 4 && p.type === 'run' || random() > [.25, .5, .7][this.o.diff]) return;
+    const od = this.dir(t), dep = a => (a.home.z - this.los) * od, tg = (this.fd - this.los) * od, box = this.D.filter(a => abs(a.home.x) < 7.2 && dep(a) < 6).length, deep = this.D.filter(a => dep(a) > 10.5).length, press = this.D.filter(a => abs(a.home.x) > 8 && dep(a) < 3.4).length, f = G.FORMS[p.form], heavy = box - (f.big || f.fb ? 7 : 6), m = this.clockMode(), bk = this.bookOf(t, 'off');
+    let w = null, why = ''; if (p.type === 'run' && !p.rpo && !['sneak', 'read'].includes(p.style) && tg > 1.3 && m !== 'bleed' && heavy >= 2) { w = { quick: 3, medium: 1, pa: 1.4 }; why = 'box'; } else if (p.type === 'pass' && !p.pa && !p.screen && heavy <= -1 && tg <= 6 && m !== 'hurry' && this.down < 4 && random() < .5) { w = { run: 1 }; why = 'light'; }
+    else if (p.type === 'pass' && (p.cat === 'deep' || p.pa) && (deep === 0 || box >= 8)) { w = { quick: 3, screen: 1 }; why = 'blitz'; } else if (p.type === 'pass' && p.cat === 'quick' && press >= 2 && deep < 2 && tg > 3 && random() < .4) { w = { deep: 2, medium: 1 }; why = 'press'; } if (!w) return;
+    const now = this.play.id, L = bk.plays.filter(q => q.form === p.form && q.id !== now && w[G.kindOf(q)] && q.cat !== 'special' && !q.trick); if (!L.length) return; let n = 0; const ws = L.map(q => { const v = w[G.kindOf(q)]; n += v; return v; }); let r = random() * n, i = 0; while (i < L.length - 1 && (r -= ws[i]) > 0) i++; if (!this.audible(L[i], false)) return; this.snapAt = max(this.snapAt, this.phaseT + .8 + random() * .5); this.emit('check', { team: t, why });
+  };
+  // the computer goes without a huddle when the clock says so, or now and then when it has you on your heels
+  P.quickCount = function () { const l = this.lastCall; if (this.isHuman(this.off) || this.o.hud === 'off' || !l || l.t !== this.off || l.d !== this.drives[this.off] || !this.result || !this.result.again || this.pat || this.kicked) return false; return this.clockMode() === 'hurry' && this.running; };
+})(globalThis.GR = globalThis.GR || {});
+</script>
 <script>// The computer studies you during the game. Call the same play over and over, or live in the hurry-up, and it starts to know what's coming.
 // Part of the engine: no graphics in here.
 (function (G) {
   const { min, max, abs, exp, sign } = Math, P = G.Game.prototype, clamp = G.clamp; let random = Math.random; const dice0 = G.dice; G.dice = f => { random = f || Math.random; dice0(f); };
   // plays that look alike to a defence: runs to the same side with the same blocking, passes of the same kind
   const family = p => p.type === 'run' ? 'r' + (p.style || '') + sign(p.hole || 0) : 'p' + p.cat;
-  const fresh = () => ({ fam: {}, kin: {}, form: {}, res: {}, n: 0, rush: 0, keep: 0, dn: 0, dcat: {}, dfam: {} });
+  const fresh = () => ({ fam: {}, kin: {}, form: {}, res: {}, n: 0, rush: 0, dn: 0, dcat: {}, dfam: {}, hurt: { scr: 0, deep: 0, mid: 0, quick: 0, screen: 0, in: 0, out: 0 }, cov: {}, long: { n: 0, deep: 0, scr: 0 }, take: { n: 0, deep: 0, run: 0, quick: 0 }, plan: '' });
   P.scoutInit = function () { this.sc = [fresh(), fresh()]; this.read = this.oread = 0; };
   // 0: never seen it, near 1: they could call it themselves
   P.known = function (t, p) { const S = this.sc[t], own = S.fam[p.id] || 0, kin = max(0, (S.kin[family(p)] || 0) - own); return clamp(1 - exp(-.36 * max(0, own - .35) - .07 * max(0, kin - 1.2)), 0, .92); };
@@ -2001,18 +2165,47 @@ if (typeof module !== 'undefined' && typeof require === 'function') { require('.
     if (this.isHuman(d) && this.dplay) { const S = this.sc[d], p = this.dplay; for (const i in S.dcat) S.dcat[i] *= .86; for (const i in S.dfam) S.dfam[i] *= .82; S.dcat[p.cat] = (S.dcat[p.cat] || 0) + 1; S.dfam[p.id] = (S.dfam[p.id] || 0) + 1; S.dn++; }
   };
   // how it went, by the kind of coverage they used against it
-  P.graded = function (res) { const t = res.off; if (t === undefined || !this.isHuman(t) || this.pat || !['pass', 'run'].includes(res.kind) || !this.dplay) return; const S = this.sc[t], m = S.res[this.play.id] || (S.res[this.play.id] = {}), c = this.dplay.cat, y = res.td === t ? 25 : res.int || res.fr && res.big ? -15 : res.yds || 0, q = m[c] || (m[c] = { n: 0, y: 0 }); q.n++; q.y += y; if (res.kind === 'pass' && this.scr && y > 5) S.keep++; };
+  P.graded = function (res) { const t = res.off; if (t === undefined || !this.isHuman(t) || this.pat || !['pass', 'run'].includes(res.kind) || !this.dplay) return; const S = this.sc[t], m = S.res[this.play.id] || (S.res[this.play.id] = {}), c = this.dplay.cat, y = res.td === t ? 25 : res.int || res.fr && res.big ? -15 : res.yds || 0, q = m[c] || (m[c] = { n: 0, y: 0 }); q.n++; q.y += y; this.lesson(S, res, res.td === t ? max(y, res.yds || 0, 12) : y); };
+  // ---------- what is beating them, whatever the play was called ----------
+  // Every play leaves a mark that fades. 1 is one good gain: two of a kind close together and they change something
+  P.lesson = function (S, res, y) {
+    const p = this.play, H = S.hurt, c = this.dplay.cat === 'blitz' || this.dplay.cat === 'run' ? this.dplay.cov < 2 ? 'man' : 'zone' : this.dplay.cat, ran = res.kind === 'pass' && this.scr && !this.thrown, hit = v => clamp(v, 0, 1.6);
+    for (const k in H) H[k] *= .86; for (const k in S.cov) { S.cov[k].n *= .88; S.cov[k].y *= .88; } const q = S.cov[c] || (S.cov[c] = { n: 0, y: 0 }); q.n++; q.y += clamp(y, -10, 30); if (this.dplay.cat === 'blitz') { const b = S.cov.blitz || (S.cov.blitz = { n: 0, y: 0 }); b.n++; b.y += clamp(y, -10, 30); }
+    const shot = p.cat === 'deep' || p.pa, T = S.take, L = S.long, far = (this.fd - this.los) * this.dir(res.off) > 7; for (const k in T) T[k] *= .9; T.n++; if (shot) T.deep++; if (p.type === 'run') T.run++; if (p.cat === 'quick' || p.cat === 'rpo') T.quick++; if (far) { for (const k in L) L[k] *= .9; L.n++; if (shot) L.deep++; if (ran) L.scr++; }
+    if (ran) { if (y > 3) { H.scr += hit(y / 8); if (shot) H.scr += .25; } } else if (res.kind === 'pass' && this.caught) { if (p.screen || p.cat === 'screen') H.screen += hit((y - 4) / 7); else if (this.air > 17) H.deep += hit(y / 20); else if (this.air > 8) H.mid += hit((y - 5) / 9); else H.quick += hit((y - 3) / 6); }
+    else if (res.kind === 'run' || this.handed || this.kept) { const qb = this.kept || p.style === 'qbrun'; if (qb) H.scr += hit((y - 3) / 7) * .8; else H[abs(p.hole || 0) > 5 || ['toss', 'jet', 'outside'].includes(p.style) ? 'out' : 'in'] += hit((y - 3.5) / 5); }
+  };
+  const TELL = { scr: { spy: 'They put a man on your quarterback', rob: 'A robber is watching your quarterback', zone: 'They switched to zone. Eyes on your quarterback' }, deep: { zone: 'They are keeping two deep, no more easy shots', man: 'Help over the top now, they saw the deep throws', any: 'They are sitting on your deep throws' }, mid: { zone: 'They are clogging the middle', any: 'They are sitting on your middle routes' }, quick: { zone: 'Their corners are sitting on the short throws', any: 'They are jumping the short throws' }, screen: { any: 'They are on to your screens' }, in: { run: 'They are loading the box', any: 'They are coming downhill at the run' }, out: { run: 'They are chasing the outside runs', any: 'They are widening out against the run' } };
+  // what each trouble calls for. Good answers above 1, the calls that let it happen below
+  const FIX = {
+    scr: q => q.spy ? 5 : q.rob ? 2.6 : q.call === 'tampa' ? 3 : q.cat === 'zone' ? q.cov === 6 ? 1 : 2.3 : q.cat === 'man' ? .16 : q.cat === 'blitz' ? q.cov === 3 || q.cov === 2 ? .7 : .22 : .6,
+    // these come from 110 snaps of every call against every kind of play in this game
+    deep: q => q.cat === 'zone' ? q.call === 'tampa' ? 2.4 : q.cov === 3 ? 1.7 : 3 : q.cov === 0 ? .08 : q.cat === 'blitz' ? q.cov === 3 ? 1.3 : .25 : q.cov === 5 ? 1.3 : q.cat === 'run' ? .2 : .5,
+    mid: q => q.cov === 7 ? 2.8 : q.call === 'tampa' ? 1.3 : q.cat === 'zone' ? q.cov === 3 ? 1.5 : 2.1 : q.cat === 'blitz' ? q.cov === 3 ? 2 : .55 : q.cov === 5 ? 1.7 : .6,
+    quick: q => q.cat === 'zone' ? q.cov === 2 ? 3 : q.cloud ? 1.5 : 1 : q.cov === 5 || q.call === 'press' ? .3 : q.cat === 'blitz' ? .55 : .7, screen: q => q.cat === 'man' ? 2 : q.cat === 'zone' ? 1.4 : .25,
+    in: q => q.cat === 'run' ? 3.2 : q.cat === 'blitz' ? 2 : q.cat === 'man' ? 2 : .5, out: q => q.cat === 'run' ? 2.4 : q.cloud || q.cov === 2 ? 1.8 : q.cat === 'blitz' ? 1.1 : .7,
+  };
+  // the weight all of that puts on each call right now, or null while nothing is hurting them
+  P.adjust = function (S, cat) {
+    const H = S.hurt, k0 = [.55, 1, 1.35][this.o.diff], far = (this.fd - this.los) * this.dir(this.off) > 7, L = S.long, T = S.take, N = { ...H }; if (far && L.n > 1.2) { if (L.scr / L.n > .3) N.scr += .5 * L.scr / L.n + .15; if (L.deep / L.n > .5) { N.deep += .55 * L.deep / L.n; if (N.scr > .5) N.scr += .3; } } if (T.n > 3 && T.deep / T.n > .55) N.deep += .35;
+    let top = '', m = .55; for (const k in N) if (N[k] > m) { m = N[k]; top = k; } const w = {}; let any = false; for (const k in N) { w[k] = clamp((N[k] - .3) * .95 * k0, 0, 1.7); if (w[k] > .08) any = true; } const run = w.in > .3 || w.out > .3; if (run) cat.run = max(cat.run || 0, .5 + 1.2 * max(w.in, w.out)); else if ((w.scr > .4 || w.deep > .4) && cat.run) cat.run *= .5;
+    S.top = top; S.con = w.scr > .35; const C = S.cov, all = Object.values(C).filter(c => c !== C.blitz).reduce((a, c) => ({ n: a.n + c.n, y: a.y + c.y }), { n: 0, y: 0 }); if (!any && all.n < 2.5) return null;
+    const soft = c => { const q = C[c]; return q ? exp(-clamp((q.y / q.n - 5.2) / 5 * q.n / (q.n + 1.4), -1, 1.7) * k0) : 1; }, zn = soft('zone'), mn = soft('man'), bl = soft('blitz'); // a coverage that keeps giving up yards is dropped, zone as well as man
+    return q => { let v = 1; for (const k in w) if (w[k] > .08) v *= Math.pow(FIX[k](q), w[k]); return v * (q.cat === 'blitz' ? bl : q.cat === 'run' ? 1 : q.cat === 'man' ? q.spy || q.rob ? Math.sqrt(mn) : mn : zn); };
+  };
+  // tell the player what changed, once each time it changes
+  P.newLook = function () { const S = this.sc[this.off], p = this.dplay, k = S.top; if (!k || !p || !this.calls[1 - this.off] || !this.calls[1 - this.off].auto) return; const fits = FIX[k](p); if (fits < 1.4) return; const t = TELL[k], s = p.spy ? 'spy' : p.rob ? 'rob' : p.cat, text = t[s] || t.any; if (!text || S.plan === k + s) return; S.plan = k + s; this.emit('newlook', { k, s, text }); };
   // ---------- picking a defence against somebody it has been watching ----------
   // calls that hurt this play the most, before looking at what has worked today
   const COUNTER = (p, f) => {
     if (p.type === 'run') return q => (q.cat === 'run' ? 3.2 : q.cat === 'blitz' ? 1.6 : q.call === 'c1' || q.call === 'c3' ? 1 : .25) * (p.style === 'read' || p.style === 'qbrun' ? q.spy ? 2.5 : 1 : 1);
-    if (p.screen || p.cat === 'screen') return q => q.cat === 'man' ? 2.6 : q.cat === 'zone' ? 1.2 : .15; if (p.hail || p.cat === 'deep') return q => q.cov === 4 || q.cov === 7 ? 3 : q.cov === 6 ? 1.2 : q.cov === 3 && q.cat === 'zone' ? 2 : q.cov === 5 ? 1.8 : q.cat === 'blitz' ? .7 : .2;
-    if (p.cat === 'quick' || p.cat === 'rpo' || p.cat === 'goal') return q => q.call === 'press' ? 2.2 : q.cov === 5 || q.cov === 2 ? 2.4 : q.cov === 1 && q.cat === 'man' ? 1.8 : .4; if (p.pa) return q => q.cat === 'zone' ? 2 : q.cat === 'man' ? 1.2 : .5; return q => q.call === 'rob' || q.call === 'tampa' ? 2.4 : q.cov === 5 ? 2.2 : q.cov === 4 || q.cov === 7 ? 1.6 : q.cat === 'blitz' ? .9 : .7;
+    if (p.screen || p.cat === 'screen') return q => q.cat === 'man' ? 2.6 : q.cat === 'zone' ? 1.2 : .15; if (p.hail || p.cat === 'deep') return q => q.cov === 4 || q.cov === 7 ? 3 : q.cov === 6 ? 1.2 : q.cov === 3 && q.cat === 'zone' ? 2 : q.cov === 5 ? 1.2 : q.cat === 'blitz' ? q.cov === 3 ? 1 : .3 : q.cov === 2 ? 2 : .2;
+    if (p.cat === 'quick' || p.cat === 'rpo' || p.cat === 'goal') return q => q.cat === 'zone' ? q.cov === 2 ? 2.8 : q.cloud ? 1.5 : .8 : q.cov === 5 || q.call === 'press' ? .3 : .6; if (p.pa) return q => q.cat === 'zone' ? 2 : q.cat === 'man' ? 1.2 : .5; return q => FIX.mid(q);
   };
   P.studyD = function (form, cat) { // returns a weight for every defensive call, or null when there is nothing to go on
     const t = this.off, c = this.calls && this.calls[t]; if (!this.isHuman(t) || !form || this.pat) return null; const S = this.sc[t], f = S.form[form], n = f ? f.run + f.pass : 0; let know = c ? min(.95, this.known(t, c.play) * [.75, 1, 1.15][this.o.diff] + min(.3, S.rush * .05)) : 0; if (S.n < 1) know = 0;
-    if (n > 2.5) { const lean = f.run / n; if (lean > .66) { cat.run = (cat.run || .2) * (1 + (lean - .6) * 5); if (cat.zone) cat.zone *= .7; } else if (lean < .3) { if (cat.run) cat.run *= .4; if (cat.man) cat.man *= 1.25; if (cat.blitz) cat.blitz *= 1.2; } } if (S.keep >= 2) this.spyUp = true;
-    this.read = know; if (!c || random() > know) return this.spyUp ? q => q.spy ? 3 : 1 : null; const best = COUNTER(c.play, form), R = S.res[c.play.id] || {}; return q => { const g = R[q.cat], avg = g ? g.y / g.n : null; return best(q) * (avg == null ? 1.25 : clamp(exp(-(avg - 4.5) / 4), .12, 3.2)); }; // what gave up yards is dropped, what worked is kept, so man and zone trade places
+    if (n > 2.5) { const lean = f.run / n; if (lean > .66) { cat.run = (cat.run || .2) * (1 + (lean - .6) * 5); if (cat.zone) cat.zone *= .7; } else if (lean < .3) { if (cat.run) cat.run *= .4; if (cat.man) cat.man *= 1.25; if (cat.blitz) cat.blitz *= 1.2; } } const adj = this.adjust(S, cat);
+    this.read = know; if (!c || random() > know) return adj; const best = COUNTER(c.play, form), R = S.res[c.play.id] || {}; return q => { const v = adj ? Math.pow(adj(q), .7) : 1, g = R[q.cat], avg = g ? g.y / g.n : null; return v * best(q) * (avg == null ? 1.25 : clamp(exp(-(avg - 4.5) / 4), .12, 3.2)); }; // what gave up yards is dropped, what worked is kept, so man and zone trade places
   };
   // ---------- the other way round: you sit in one defence, and the computer's offence goes after it ----------
   P.studyO = function (w) {
@@ -2022,6 +2215,7 @@ if (typeof module !== 'undefined' && typeof require === 'function') { require('.
   };
   // ---------- knowing the play shows in how they play it ----------
   P.cheat = function () { // lined up: lean toward where it's going
+    if (this.isHuman(this.off)) this.newLook(); this.contain = this.isHuman(this.off) && !!this.sc[this.off].con; if (this.contain && this.dplay && this.dplay.cat !== 'blitz' && !this.dplay.spy) { let m = null; for (const a of this.D) if (a.as && a.as.t === 'zone' && !a.as.deep && (!m || abs(a.as.x) < abs(m.as.x))) m = a; if (m) m.as.eye = true; } // in a zone, or with a robber, the man in the middle has the quarterback
     this.read = this.isHuman(this.off) && this.calls[1 - this.off] && this.calls[1 - this.off].auto ? this.read || 0 : 0; const k = this.read; if (k < .2) return; this.dSkill += .12 * k; const m = (this.flip ? -1 : 1) * this.dir(this.off), d = this.dir(this.off);
     if (this.play.type === 'run') for (const a of this.D) if (/LB|S$/.test(a.slot) && a.as && a.as.t !== 'rush') { const hx = (this.play.hole || 0) * m; a.home.x += clamp(hx - a.home.x, -3.2, 3.2) * k * .8; const dep = (a.home.z - this.los) * d; if (dep > 5) a.home.z -= d * (dep - 5) * .35 * k; }
     this.emit('known', { k, play: this.play, n: this.seen(this.off, this.play) });
@@ -3635,7 +3829,7 @@ float gJ(vec2 p){ ${brick ? 'vec2 q=p/vec2(1.05,.42); q.x+=.5*mod(floor(q.y),2.)
       if (a === g.O[0] && punting(g) && (B.holder === a && B.state === 'held' || B.state === 'snap' && B.t0 / B.dur > .6)) { const q = B.state === 'held' ? pball(a, tv) : tv.set(B.x, B.y, B.z), k = B.state === 'held' ? 1 : ksm(.6, 1, B.t0 / B.dur); set(HL, q.x + c * .11, q.y, q.z - s * .11, k); set(HR, q.x - c * .11, q.y, q.z + s * .11, k); ctx.handL = HL; ctx.handR = HR; }
       return;
     }
-    const o = (a.anim === 'block' || a.anim === 'bull') && a.eng || a.anim === 'tackle' && a.wrap || a.anim === 'stiff' && a.at < .5 && g.nearest(a, 1 - a.team); if (o) { const dx = o.x - a.x, dz = o.z - a.z, d = hypot(dx, dz) || 1; if (d < 1.7) { const k = max(0, d - .2) / d, w = a.anim === 'stiff' ? .1 : a.blk ? .15 : .19, y = a.blk ? 1.3 : 1.42; if (o.body && o.body.b && G.solid.on && a.anim !== 'tackle') { let T = a.on; const nw = !T || T.o !== o; if (nw) T = a.on = { o, w: 0, p: [0, 0, 0, 0, 0, 0] }; T.w = min(1, T.w + dt * 7); for (let i = 0; i < 2; i++) { G.solid.chest(o.body, a.x, y, a.z, i ? -w : w, tq); tq[0] -= o.x; tq[2] -= o.z; for (let c = 0; c < 3; c++) T.p[i * 3 + c] += (tq[c] - T.p[i * 3 + c]) * (nw ? 1 : 1 - Math.exp(-10.5 * dt)); set(i ? HR : HL, o.x + T.p[i * 3], T.p[i * 3 + 1], o.z + T.p[i * 3 + 2], .95 * T.w * T.w * (3 - 2 * T.w)); } } /* a hand that has hold of a man stays where it has hold */ else { set(HL, a.x + dx * k + sx * w, y, a.z + dz * k + sz * w, .92); set(HR, a.x + dx * k - sx * w, y, a.z + dz * k - sz * w, .92); } ctx.handL = HL; if (a.anim !== 'stiff') ctx.handR = HR; } }
+    const o = (a.anim === 'block' || a.anim === 'bull') && (a.eng || a.grip) || a.anim === 'tackle' && a.wrap || a.anim === 'stiff' && a.at < .5 && g.nearest(a, 1 - a.team); if (o) { const dx = o.x - a.x, dz = o.z - a.z, d = hypot(dx, dz) || 1; if (d < 1.7) { const k = max(0, d - .2) / d, w = a.anim === 'stiff' ? .1 : a.grip ? .27 : a.blk ? .15 : .19, y = a.grip ? 1.16 : a.blk ? 1.3 : 1.42; if (o.body && o.body.b && G.solid.on && a.anim !== 'tackle') { let T = a.on; const nw = !T || T.o !== o; if (nw) T = a.on = { o, w: 0, p: [0, 0, 0, 0, 0, 0] }; T.w = min(1, T.w + dt * 7); for (let i = 0; i < 2; i++) { G.solid.chest(o.body, a.x, y, a.z, i ? -w : w, tq); tq[0] -= o.x; tq[2] -= o.z; for (let c = 0; c < 3; c++) T.p[i * 3 + c] += (tq[c] - T.p[i * 3 + c]) * (nw ? 1 : 1 - Math.exp(-10.5 * dt)); set(i ? HR : HL, o.x + T.p[i * 3], T.p[i * 3 + 1], o.z + T.p[i * 3 + 2], .95 * T.w * T.w * (3 - 2 * T.w)); } } /* a hand that has hold of a man stays where it has hold */ else { set(HL, a.x + dx * k + sx * w, y, a.z + dz * k + sz * w, .92); set(HR, a.x + dx * k - sx * w, y, a.z + dz * k - sz * w, .92); } ctx.handL = HL; if (a.anim !== 'stiff') ctx.handR = HR; } }
     else if (B.state === 'air' && (a.anim === 'catch' || a.anim === 'swat' || a === B.target && B.T - B.ft < .3)) { const d = hypot(B.x - a.x, B.y - 1.5, B.z - a.z); if (d < 2.4) { const k = clamp((2.4 - d) / .9, 0, 1); set(HL, B.x + sx * .09, B.y, B.z + sz * .09, k); set(HR, B.x - sx * .09, B.y, B.z - sz * .09, k); ctx.handL = a.anim === 'swat' ? null : HL; ctx.handR = HR; } }
     else if (B.holder === a && a.slot === 'QB' && ['pocket', 'drop'].includes(a.anim)) ctx.handL = set(HL, ball.position.x + sx * .07, ball.position.y - .02, ball.position.z + sz * .07, .85);
   }
@@ -3980,7 +4174,7 @@ float gJ(vec2 p){ ${brick ? 'vec2 q=p/vec2(1.05,.42); q.x+=.5*mod(floor(q.y),2.)
     if (['kicksetup', 'lineup', 'half', 'over', 'ruling'].includes(e.t)) { close('calls'); close('flagbox'); if (e.t !== 'kicksetup') close('patbox'); }
     switch (e.t) { case 'playcall': if (g.o.human >= 0 && (!g.solo || g.isHuman(g.off))) { calls(g); if (g.lazy >= 2 && g.isHuman(g.off)) { g.lazy = 0; U.pause(true); U.toast('Paused. The play clock ran out twice.', 3000); } } break;
       case 'free': if (g.isHuman(g.off)) U.toast('Free play! They jumped offside', 2400); break; case 'untimed': U.toast('One more play with no time left', 2800); break; case 'coachcall': close('calls'); U.toast((e.fast ? 'They are in a hurry. Coach called ' : 'Time ran out. Coach called ') + e.play.name, 2600); break; case 'bobble': U.toast('Loose ball!', 900); break;
-      case 'known': if (e.k > .3 && g.o.human === g.off) U.toast(e.k > .55 ? 'The defense knows this play' : 'The defense has seen this play before', 1900); break; case 'ruling': ruling(e, g); break; case 'flagchoice': choice(g.fl, g); break;
+      case 'newlook': U.toast(e.text, 2600); break; case 'cpurush': if (e.first && g.o.human >= 0) U.toast('No huddle! They are in a hurry', 2000); break; case 'check': if (g.o.human >= 0 && !g.solo) U.toast('They are changing the play', 1300); break; case 'goforit': if (g.o.human >= 0 && !g.isHuman(e.team)) U.toast('They are going for it', 2200); break; case 'known': if (e.k > .3 && g.o.human === g.off) U.toast(e.k > .55 ? 'The defense knows this play' : 'The defense has seen this play before', 1900); break; case 'ruling': ruling(e, g); break; case 'flagchoice': choice(g.fl, g); break;
       case 'flagged': { $('fcard').hidden = true; close('flagbox'); if (!e.L.off && !e.L.f.dead && e.L.kick === undefined && !e.L.f.ret) U.toast(`${e.L.name} ${e.take ? 'accepted' : 'declined'}`, 1900); break; } case 'want': U.toast('Calling for the ball', 700); break; case 'fake': U.toast(e.k === 'punt' ? 'Fake punt!' : 'Fake field goal!', 1600); break; case 'endzone': if (e.mine) U.toast('In the end zone. Kneel, or run it out', 1900); break; case 'toss': U.toss(g); break; case 'tossed': U.tossed(g); break; case 'kickcall': kickCalls(g, e.kicking); break; case 'turning': U.toast(e.mine ? 'Your ball' : 'Their ball'); break; case 'lineup': if (g.solo && g.ctrl && !g.benched()) U.toast(U.job(g), 3000); order(g); G.playart.dirty(); break; case 'hot': G.playart.dirty(); break; case 'patchoice': $('patbox').querySelector('p').textContent = `${g.info[0].name} ${g.score[0]}, ${g.info[1].name} ${g.score[1]}`; open('patbox'); break; case 'delay': U.toast('Delay of game, 5 yards'); break; case 'timeout': U.toast(`Timeout, ${g.info[e.team].name}. ${g.to[e.team]} left`, 2400); break; case 'rush': U.toast('No huddle, same play'); break; case 'hurt': if (g.o.human >= 0) U.toast(`${e.who.last} is hurt (${e.what}). ${e.out < 99 ? `Out ${e.out} plays` : 'Out for the game'}${e.team === g.o.human ? '' : ', ' + g.info[e.team].name}`, 3600); break; case 'back': if (e.team === g.o.human) U.toast(`${e.who.last} is back, but not at full strength`, 2600); break; case 'twomin': $('result').hidden = true; U.toast('Two-minute warning. The clock is stopped.', 3200); A.whistle(); break; case 'goup': if (e.early) U.toast('Too early'); break; case 'quarter': if (g.q !== 2 && g.q < 4) U.toast('End of the ' + ['', '1st', '2nd', '3rd', '4th'][g.q] + ' quarter'); break; case 'half': box(g, 'Halftime'); break; case 'over': final(g); break; case 'ot': U.toast('Overtime'); break;
       case 'end': { const r = e.res, t = g.info[r.td != null ? r.td : r.int || r.big === 'FUMBLE' || r.tod || r.sack || r.sfty != null ? 1 - r.off : r.off], el = $('result'); el.style.setProperty('--c', t.pri); el.style.setProperty('--k', ink(t.pri)); el.innerHTML = `${mark(t, 40)}<div><b></b><span></span></div>`; el.querySelector('b').textContent = r.text; el.querySelector('span').textContent = r.flag ? 'Flag on the play' : r.first ? 'First down' : r.sub || ''; el.hidden = false; if (r.big) { const b = $('big'); b.textContent = r.big; b.style.setProperty('--c', t.pri); b.style.setProperty('--k', ink(t.pri)); b.hidden = false; } break; } }
   };
